@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>n3lame — firewall</title>
   <link id="favicon" rel="icon" type="image/png" href="firewall.png" />
+  <link rel="preload" as="image" href="firewall.png" />
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #050507;
-      /* Настоящий Apple Liquid Glass: высокая прозрачность + насыщение фона + зеркальная кромка */
-      --liquid-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.07) 100%);
-      --liquid-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0.12) 100%);
-      --rim-top: rgba(255, 255, 255, 0.32);
-      --rim-side: rgba(255, 255, 255, 0.14);
+      --bg: #141311;
+      --liquid-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.07) 100%);
+      --liquid-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0.13) 100%);
+      --rim-top: rgba(255, 255, 255, 0.34);
+      --rim-side: rgba(255, 255, 255, 0.15);
       --text: #ffffff;
-      --muted: rgba(235, 235, 245, 0.62);
+      --muted: rgba(235, 235, 245, 0.65);
       --ym: #ffcc00;
       --spring: cubic-bezier(0.32, 1.35, 0.58, 1);
       --apple-ease: cubic-bezier(0.25, 1, 0.5, 1);
@@ -32,24 +32,29 @@
     }
 
     body {
-      background: var(--bg);
+      /* Мгновенный градиент в цветах обложки до загрузки картинки — никакого чёрного экрана */
+      background:
+        radial-gradient(circle at 30% 25%, rgba(168, 158, 142, 0.32), transparent 55%),
+        radial-gradient(circle at 75% 70%, rgba(120, 114, 104, 0.28), transparent 60%),
+        #12110f;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 28px 24px;
+      align-items: flex-start;
+      padding: 16px 24px 24px;
       overflow-x: hidden;
       position: relative;
       user-select: none;
     }
 
-    /* Насыщенный живой фон из обложки firewall, чтобы стекло красиво преломляло цвета */
+    /* Фон обложки грузится сразу из CSS без ожидания JS */
     .artwork-bg {
       position: fixed;
       inset: -10%;
       z-index: 0;
+      background-image: url('firewall.png');
       background-size: cover;
       background-position: center;
       filter: blur(75px) saturate(185%) brightness(0.62);
@@ -62,7 +67,7 @@
       position: fixed;
       inset: 0;
       z-index: 0;
-      background: radial-gradient(circle at 50% 45%, rgba(8, 10, 14, 0.18) 0%, rgba(4, 5, 8, 0.78) 100%);
+      background: radial-gradient(circle at 50% 45%, rgba(8, 10, 14, 0.16) 0%, rgba(4, 5, 8, 0.78) 100%);
       pointer-events: none;
     }
 
@@ -81,18 +86,37 @@
       pointer-events: none;
     }
 
-    /* Миксин кристального Apple Liquid Glass */
+    /* Кристальный Apple Liquid Glass со световым бликом при наведении */
     .liquid-panel {
+      position: relative;
+      overflow: hidden;
       background: var(--liquid-bg);
       backdrop-filter: blur(44px) saturate(210%);
       -webkit-backdrop-filter: blur(44px) saturate(210%);
       border: 1px solid var(--rim-side);
       border-top: 1px solid var(--rim-top);
-      border-left: 1px solid rgba(255, 255, 255, 0.22);
+      border-left: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow:
         0 24px 60px rgba(0, 0, 0, 0.45),
         inset 0 1px 1px rgba(255, 255, 255, 0.28),
         inset 0 -1px 1px rgba(0, 0, 0, 0.25);
+    }
+
+    .liquid-panel::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.14) 50%, transparent 80%);
+      transform: skewX(-18deg);
+      transition: left 0.65s var(--apple-ease);
+      pointer-events: none;
+    }
+
+    .liquid-panel:hover::after {
+      left: 150%;
     }
 
     /* iPadOS световой курсор */
@@ -120,7 +144,7 @@
     /* Dynamic Island */
     .island-wrap {
       position: fixed;
-      top: 16px;
+      top: 14px;
       left: 50%;
       transform: translateX(-50%) translateY(-80px) scale(0.88);
       z-index: 100;
@@ -158,15 +182,15 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(16px); filter: blur(8px); }
-      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .f-1 { animation: fadeIn 0.7s var(--apple-ease) both; }
-    .f-2 { animation: fadeIn 0.7s 0.08s var(--apple-ease) both; }
-    .f-3 { animation: fadeIn 0.7s 0.16s var(--apple-ease) both; }
+    .f-1 { animation: fadeIn 0.55s var(--apple-ease) both; }
+    .f-2 { animation: fadeIn 0.55s 0.06s var(--apple-ease) both; }
+    .f-3 { animation: fadeIn 0.55s 0.12s var(--apple-ease) both; }
 
-    /* Единый цельный макет */
+    /* Единый цельный макет, подтянутый выше к верху экрана */
     .layout {
       position: relative;
       z-index: 2;
@@ -174,7 +198,7 @@
       max-width: 1180px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
     /* Верхний блок артиста */
@@ -183,8 +207,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding: 20px 24px;
-      border-radius: 28px;
+      padding: 18px 24px;
+      border-radius: 26px;
     }
 
     .artist-left {
@@ -194,8 +218,8 @@
     }
 
     .ava {
-      width: 64px;
-      height: 64px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid rgba(255, 255, 255, 0.35);
@@ -206,7 +230,7 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 700;
       letter-spacing: -0.03em;
       color: #ffffff;
@@ -312,11 +336,11 @@
     .cover-box {
       position: relative;
       width: 100%;
-      height: 360px;
+      height: 365px;
       border-radius: 28px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.22);
-      border-top: 1px solid rgba(255, 255, 255, 0.4);
+      border-top: 1px solid rgba(255, 255, 255, 0.42);
       box-shadow: 0 26px 65px rgba(0, 0, 0, 0.55);
       transform-style: preserve-3d;
       transition: transform 0.2s ease-out, border-color 0.3s;
@@ -542,7 +566,7 @@
 
     .glass-card:hover {
       background: var(--liquid-hover);
-      border-color: rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.38);
       transform: translateY(-2px);
     }
 
@@ -600,7 +624,7 @@
 
     .tile:hover {
       background: var(--liquid-hover);
-      border-color: rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.38);
       transform: translateY(-2px);
     }
 
@@ -693,7 +717,7 @@
   </style>
 </head>
 <body>
-  <!-- Насыщенный живой фон из обложки firewall + стеклянные линзы -->
+  <!-- Фон грузится сразу без чёрного экрана -->
   <div class="artwork-bg" id="artwork-bg"></div>
   <div class="artwork-vignette"></div>
   <canvas id="spheres-canvas"></canvas>
@@ -922,26 +946,15 @@
       }
     });
 
-    // Подгрузка обложки firewall.png
-    const avaImg = document.getElementById('ava-img');
+    // Подстраховка форматов картинки (без перезаписи в первую секунду, чтобы не мигало)
     const heroImg = document.getElementById('hero-img');
+    const avaImg = document.getElementById('ava-img');
     const artBg = document.getElementById('artwork-bg');
-    const fav = document.getElementById('favicon');
-    const files = ['firewall.png', 'firewall.jpg', 'cover.png'];
-    let idx = 0;
-
-    function applyCover(src) {
-      avaImg.src = src;
-      heroImg.src = src;
-      artBg.style.backgroundImage = `url('${src}')`;
-      fav.href = src;
-    }
-
     heroImg.onerror = () => {
-      idx++;
-      if (idx < files.length) applyCover(files[idx] + '?v=' + Date.now());
+      avaImg.src = 'firewall.jpg';
+      heroImg.src = 'firewall.jpg';
+      artBg.style.backgroundImage = "url('firewall.jpg')";
     };
-    applyCover(files[0] + '?v=' + Date.now());
 
     // Тактильный звук Apple Taptic Click
     let audioCtx;
@@ -1007,7 +1020,7 @@
       coverBox.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
     });
 
-    // Плавный курсор iPadOS
+    // Плавный курсор iPadOS + координаты для реакции пузырьков
     const cursor = document.getElementById('cursor');
     let cx = -100, cy = -100, tx = -100, ty = -100;
 
@@ -1071,25 +1084,45 @@
     tick();
     setInterval(tick, 1000);
 
-    // Стеклянные капли Liquid Glass с яркой кромкой
+    // =========================================================================
+    // ИНТЕРАКТИВНЫЕ СТЕКЛЯННЫЕ ПУЗЫРЬКИ (РЕАГИРУЮТ НА КУРСОР И ЛОПАЮТСЯ ПО КЛИКУ)
+    // =========================================================================
     const canvas = document.getElementById('spheres-canvas');
     const ctx = canvas.getContext('2d');
-    let W, H, list = [];
+    let W, H, list = [], ripples = [];
 
     class LiquidDrop {
       constructor(init) { this.reset(init); }
       reset(init) {
-        this.r = Math.random() * 52 + 18;
+        this.r = Math.random() * 48 + 18;
         this.x = Math.random() * W;
         this.y = init ? Math.random() * H : H + this.r + 30;
-        this.vy = Math.random() * 0.32 + 0.12;
+        this.vy = Math.random() * 0.35 + 0.14;
+        this.vx = 0;
+        this.boostY = 0;
         this.p = Math.random() * Math.PI * 2;
-        this.a = Math.random() * 0.2 + 0.08;
+        this.a = Math.random() * 0.22 + 0.09;
       }
       step() {
-        this.p += 0.008;
-        this.y -= this.vy;
-        this.x += Math.sin(this.p) * 0.25;
+        this.p += 0.009;
+        this.y -= (this.vy + this.boostY);
+        this.x += Math.sin(this.p) * 0.25 + this.vx;
+
+        // Реакция на курсор (мягко уплывают в сторону)
+        const dx = this.x - tx;
+        const dy = this.y - ty;
+        const dist = Math.hypot(dx, dy);
+        const zone = this.r + 130;
+
+        if (dist < zone && dist > 0) {
+          const force = (zone - dist) / zone;
+          this.vx += (dx / dist) * force * 0.35;
+          this.boostY -= (dy / dist) * force * 0.35;
+        }
+
+        this.vx *= 0.93;
+        this.boostY *= 0.93;
+
         if (this.y < -this.r - 40) this.reset(false);
       }
       draw() {
@@ -1100,38 +1133,65 @@
           this.x - this.r * 0.35, this.y - this.r * 0.35, this.r * 0.05,
           this.x, this.y, this.r
         );
-        g.addColorStop(0, `rgba(255, 255, 255, ${this.a * 1.2})`);
-        g.addColorStop(0.55, `rgba(255, 255, 255, ${this.a * 0.15})`);
-        g.addColorStop(0.92, `rgba(255, 255, 255, ${this.a * 0.45})`);
-        g.addColorStop(1, `rgba(255, 255, 255, ${this.a * 0.85})`);
+        g.addColorStop(0, `rgba(255, 255, 255, ${this.a * 1.25})`);
+        g.addColorStop(0.55, `rgba(255, 255, 255, ${this.a * 0.16})`);
+        g.addColorStop(0.92, `rgba(255, 255, 255, ${this.a * 0.48})`);
+        g.addColorStop(1, `rgba(255, 255, 255, ${this.a * 0.88})`);
         ctx.fillStyle = g;
         ctx.fill();
 
         ctx.lineWidth = 1;
-        ctx.strokeStyle = `rgba(255, 255, 255, ${this.a * 0.75})`;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${this.a * 0.78})`;
         ctx.stroke();
 
-        // Стеклянный блик сверху слева
         ctx.beginPath();
         ctx.ellipse(
           this.x - this.r * 0.34, this.y - this.r * 0.34,
           this.r * 0.24, this.r * 0.11, -Math.PI / 4, 0, Math.PI * 2
         );
-        ctx.fillStyle = `rgba(255, 255, 255, ${this.a * 1.5})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.a * 1.55})`;
         ctx.fill();
         ctx.restore();
       }
     }
 
+    // Клик по пустому фону лопает пузырик с волной и звуком
+    window.addEventListener('click', e => {
+      if (e.target.closest('.liquid-panel, .cover-box, a, button')) return;
+      for (let i = 0; i < list.length; i++) {
+        const b = list[i];
+        if (Math.hypot(e.clientX - b.x, e.clientY - b.y) <= b.r + 24) {
+          ripples.push({ x: b.x, y: b.y, r: b.r * 0.6, maxR: b.r * 2.1, a: 0.45 });
+          tickSound(920, 0.03);
+          b.reset(false);
+          break;
+        }
+      }
+    });
+
     function resize() {
       W = canvas.width = window.innerWidth;
       H = canvas.height = window.innerHeight;
-      list = Array.from({ length: W < 600 ? 9 : 16 }, () => new LiquidDrop(true));
+      list = Array.from({ length: W < 600 ? 10 : 18 }, () => new LiquidDrop(true));
     }
 
     function loop() {
       ctx.clearRect(0, 0, W, H);
       list.forEach(s => { s.step(); s.draw(); });
+
+      // Отрисовка волн от лопнувших пузырьков
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += 2.8;
+        rp.a *= 0.91;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${rp.a})`;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        if (rp.a < 0.02) ripples.splice(i, 1);
+      }
+
       requestAnimationFrame(loop);
     }
 
