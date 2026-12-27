@@ -11,10 +11,10 @@
   <style>
     :root {
       --bg: #030305;
-      --glass: rgba(24, 25, 32, 0.56);
-      --glass-hover: rgba(36, 38, 48, 0.72);
+      --glass: rgba(20, 21, 27, 0.54);
+      --glass-hover: rgba(34, 36, 46, 0.72);
       --stroke: rgba(255, 255, 255, 0.1);
-      --stroke-hi: rgba(255, 255, 255, 0.25);
+      --stroke-hi: rgba(255, 255, 255, 0.24);
       --text: #f5f5f7;
       --muted: #86868b;
       --ym: #ffcc00;
@@ -43,8 +43,8 @@
       user-select: none;
     }
 
-    /* Живой фон: глубокая аура + микрочастицы */
-    #bg-canvas {
+    /* Живой современный фон: шелковистые световые волны + зерно */
+    #fluid-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -53,25 +53,16 @@
       pointer-events: none;
     }
 
-    .aurora {
+    .oled-grain {
       position: fixed;
-      inset: -15%;
-      z-index: 0;
+      inset: 0;
+      z-index: 1;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 18% 20%, rgba(148, 163, 184, 0.14), transparent 45%),
-        radial-gradient(circle at 82% 75%, rgba(255, 204, 0, 0.11), transparent 45%),
-        radial-gradient(circle at 50% 45%, rgba(99, 102, 241, 0.12), transparent 55%);
-      filter: blur(80px);
-      animation: auroraFloat 16s ease-in-out infinite alternate;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    @keyframes auroraFloat {
-      0% { transform: scale(1) translate(0, 0); }
-      100% { transform: scale(1.06) translate(2%, -2%); }
-    }
-
-    /* iOS Dynamic Island уведомление сверху */
+    /* iOS Dynamic Island уведомление */
     .island-wrap {
       position: fixed;
       top: 14px;
@@ -115,9 +106,9 @@
       font-weight: 900;
     }
 
-    /* Анимация плавного появления при открытии */
+    /* Анимация появления */
     @keyframes reveal {
-      from { opacity: 0; transform: translateY(20px) scale(0.985); filter: blur(10px); }
+      from { opacity: 0; transform: translateY(18px) scale(0.985); filter: blur(10px); }
       to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
 
@@ -126,15 +117,13 @@
     .r-3 { animation: reveal 0.75s 0.16s var(--ease-apple) both; }
     .r-4 { animation: reveal 0.75s 0.24s var(--ease-apple) both; }
 
-    /* =========================================================================
-       УВЕЛИЧЕННАЯ ВЕРХНЯЯ ПАНЕЛЬ (APPLE GLASS HEADER)
-       ========================================================================= */
+    /* Верхняя панель (Apple Glass Header) */
     .topbar {
       position: relative;
       z-index: 10;
       width: 100%;
       max-width: 1120px;
-      margin: 22px auto 0;
+      margin: 20px auto 0;
       padding: 0 24px;
     }
 
@@ -145,9 +134,9 @@
       gap: 20px;
       padding: 14px 18px 14px 20px;
       border-radius: 28px;
-      background: rgba(18, 19, 25, 0.65);
-      backdrop-filter: blur(36px) saturate(180%);
-      -webkit-backdrop-filter: blur(36px) saturate(180%);
+      background: rgba(16, 17, 23, 0.62);
+      backdrop-filter: blur(40px) saturate(180%);
+      -webkit-backdrop-filter: blur(40px) saturate(180%);
       border: 1px solid var(--stroke);
       box-shadow:
         0 20px 50px rgba(0, 0, 0, 0.55),
@@ -192,7 +181,7 @@
     .brand-meta {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
 
     .brand-name {
@@ -210,6 +199,21 @@
       font-weight: 500;
       color: var(--muted);
       letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .label-inline {
+      color: #d1d5db;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .label-inline:hover {
+      color: var(--ym);
     }
 
     .nav-actions {
@@ -219,7 +223,7 @@
     }
 
     .nav-item {
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 14px;
       font-size: 14px;
       font-weight: 600;
@@ -262,23 +266,21 @@
       transform: scale(0.95) !important;
     }
 
-    /* =========================================================================
-       ЦЕНТРАЛЬНАЯ СЦЕНА (1 ЭКРАН БЕЗ ПРОКРУТКИ)
-       ========================================================================= */
+    /* Центральная сцена (1 экран) */
     .stage {
       position: relative;
       z-index: 2;
       width: 100%;
       max-width: 1120px;
       margin: auto;
-      padding: 20px 24px;
+      padding: 18px 24px;
       display: grid;
-      grid-template-columns: 1.06fr 1fr;
+      grid-template-columns: 1.05fr 1fr;
       gap: 28px;
       align-items: stretch;
     }
 
-    /* Левая колонка: 3D-карточка релиза с живым свечением от обложки */
+    /* Левая колонка: Обложка firewall с подсветкой и 3D-физикой */
     .hero-wrap {
       position: relative;
       display: flex;
@@ -290,14 +292,14 @@
       border-radius: 32px;
       background-size: cover;
       background-position: center;
-      filter: blur(42px) saturate(160%);
-      opacity: 0.42;
+      filter: blur(44px) saturate(165%);
+      opacity: 0.44;
       z-index: 0;
       transition: opacity 0.4s ease, transform 0.4s ease;
     }
 
     .hero-wrap:hover .cover-backlight {
-      opacity: 0.62;
+      opacity: 0.65;
       transform: scale(1.03);
     }
 
@@ -305,7 +307,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      min-height: 430px;
+      min-height: 440px;
       border-radius: 30px;
       overflow: hidden;
       display: flex;
@@ -405,7 +407,7 @@
       margin-bottom: 14px;
     }
 
-    /* Тонкий Apple-прогрессбар до релиза 2 января */
+    /* Прогресс-бар релиза */
     .progress-wrap {
       margin-bottom: 18px;
     }
@@ -425,7 +427,6 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
       overflow: hidden;
-      position: relative;
     }
 
     .progress-fill {
@@ -471,12 +472,12 @@
       background: #ffd633;
     }
 
-    /* Правая колонка: Стеклянные кнопки с пружинной отдачей */
+    /* Правая колонка */
     .right-stack {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
     }
 
     .sec-head {
@@ -486,7 +487,7 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       padding: 0 4px;
     }
 
@@ -501,11 +502,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 18px;
+      padding: 15px 17px;
       border-radius: 18px;
-      background: rgba(255, 255, 255, 0.04);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      background: rgba(255, 255, 255, 0.042);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
       border: 1px solid var(--stroke);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
       text-decoration: none;
@@ -518,7 +519,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(220px circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.13), transparent 60%);
+      background: radial-gradient(220px circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.14), transparent 60%);
       opacity: 0;
       transition: opacity 0.25s;
       pointer-events: none;
@@ -529,7 +530,7 @@
     }
 
     .apple-tile:hover {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.085);
       border-color: var(--stroke-hi);
       transform: translateY(-2px);
     }
@@ -548,6 +549,12 @@
       border-color: var(--ym);
     }
 
+    /* Широкая карточка лейбла на 2 колонки */
+    .apple-tile.full-span {
+      grid-column: 1 / -1;
+      margin-bottom: 10px;
+    }
+
     .tile-l {
       display: flex;
       align-items: center;
@@ -564,11 +571,27 @@
       flex-shrink: 0;
     }
 
+    .proj-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
     .proj-t {
       font-size: 15.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 2px;
+    }
+
+    .ym-chip {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 204, 0, 0.18);
+      color: var(--ym);
+      border: 1px solid rgba(255, 204, 0, 0.35);
     }
 
     .proj-d {
@@ -593,7 +616,7 @@
       z-index: 5;
       width: 100%;
       max-width: 1120px;
-      margin: 0 auto 20px;
+      margin: 0 auto 18px;
       padding: 0 24px;
       display: flex;
       align-items: center;
@@ -664,8 +687,8 @@
   </style>
 </head>
 <body>
-  <div class="aurora"></div>
-  <canvas id="bg-canvas"></canvas>
+  <canvas id="fluid-canvas"></canvas>
+  <div class="oled-grain"></div>
 
   <!-- iOS Dynamic Island уведомление -->
   <div class="island-wrap" id="island">
@@ -675,13 +698,13 @@
     </div>
   </div>
 
-  <!-- Большая верхняя панель -->
+  <!-- Верхняя панель -->
   <header class="topbar r-1">
     <div class="header-dock">
       <div class="brand-group">
         <div class="ava-box">
           <img class="ava-img" id="nav-ava" src="firewall.png" alt="n3lame" />
-          <span class="online-ring" title="Активен"></span>
+          <span class="online-ring"></span>
         </div>
         <div class="brand-meta">
           <div class="brand-name">
@@ -690,7 +713,10 @@
               <path d="M12 2L14.8 4.2L18.4 3.8L19.8 7.1L23 8.9L22.2 12.4L23 15.9L19.8 17.7L18.4 21L14.8 20.6L12 22.8L9.2 20.6L5.6 21L4.2 17.7L1 15.9L1.8 12.4L1 8.9L4.2 7.1L5.6 3.8L9.2 4.2L12 2ZM10.4 15.6L17.2 8.8L15.8 7.4L10.4 12.8L8.2 10.6L6.8 12L10.4 15.6Z"/>
             </svg>
           </div>
-          <div class="brand-role">artist · sound producer · nolameclub</div>
+          <div class="brand-role">
+            <span>artist · sound producer ·</span>
+            <a class="label-inline" id="nav-label" href="#">nolameclub ↗</a>
+          </div>
         </div>
       </div>
 
@@ -705,7 +731,7 @@
 
   <!-- Главный экран -->
   <main class="stage">
-    <!-- Левая колонка: Обложка firewall с подсветкой и 3D-физикой -->
+    <!-- Левая колонка: 3D-карточка релиза firewall -->
     <div class="hero-wrap r-2">
       <div class="cover-backlight" id="backlight"></div>
       <a class="hero-card" id="link-presave" href="#">
@@ -731,7 +757,7 @@
       </a>
     </div>
 
-    <!-- Правая колонка: Площадки и Проекты -->
+    <!-- Правая колонка: Площадки, Лейбл и Проекты -->
     <div class="right-stack">
       <div class="r-3">
         <div class="sec-head">
@@ -768,9 +794,22 @@
 
       <div class="r-4">
         <div class="sec-head">
-          <span>Проекты</span>
+          <span>Лейбл и проекты</span>
           <span>nolameclub</span>
         </div>
+
+        <!-- Отдельная акцентная кнопка на лейбл в Яндекс Музыке -->
+        <a class="apple-tile ym-tile full-span" id="link-label-ym" href="#">
+          <div>
+            <div class="proj-title-row">
+              <span class="proj-t">nolameclub</span>
+              <span class="ym-chip">Яндекс Музыка</span>
+            </div>
+            <div class="proj-d">Официальный лейбл · Все релизы резидентов</div>
+          </div>
+          <span class="chev">↗</span>
+        </a>
+
         <div class="grid-2">
           <a class="apple-tile" id="link-beats" href="#">
             <div>
@@ -812,6 +851,7 @@
     const LINKS = {
       presave:    "https://yandex.ru", // Ссылка на пресейв трека firewall в Яндекс Музыке
       yandex:     "https://yandex.ru", // Карточка артиста n3lame в Яндекс Музыке
+      label_ym:   "https://yandex.ru", // Ссылка на лейбл nolameclub в Яндекс Музыке
       soundcloud: "https://soundcloud.com", // SoundCloud
       vkmusic:    "https://vk.ru", // VK Music
       spotify:    "https://spotify.com", // Spotify
@@ -828,11 +868,13 @@
 
     const bindings = {
       'nav-ym':         LINKS.yandex,
+      'nav-label':      LINKS.label_ym,
       'nav-beats':      LINKS.beats,
       'nav-bio':        LINKS.bio,
       'nav-tg':         LINKS.tg,
       'link-presave':   LINKS.presave,
       'link-yandex':    LINKS.yandex,
+      'link-label-ym':  LINKS.label_ym,
       'link-soundcloud':LINKS.soundcloud,
       'link-vkmusic':   LINKS.vkmusic,
       'link-spotify':   LINKS.spotify,
@@ -914,7 +956,7 @@
       });
     });
 
-    // Магнитный эффект для главных кнопок (как на iPadOS)
+    // Магнитный эффект для главных кнопок
     document.querySelectorAll('.magnetic').forEach(btn => {
       btn.addEventListener('mousemove', e => {
         const rect = btn.getBoundingClientRect();
@@ -949,43 +991,82 @@
       showIsland('Ссылка на сайт скопирована');
     };
 
-    // Живые микрочастицы на фоне
-    const canvas = document.getElementById('bg-canvas');
+    // =========================================================================
+    // СОВРЕМЕННЫЙ ФОН: SPATIAL FLUID WAVES + ИНТЕРАКТИВНЫЙ КУРСОР
+    // =========================================================================
+    const canvas = document.getElementById('fluid-canvas');
     const ctx = canvas.getContext('2d');
-    let W, H, pts = [];
+    let W, H, t = 0;
+    const cursor = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+
+    window.addEventListener('mousemove', e => {
+      cursor.tx = e.clientX / W;
+      cursor.ty = e.clientY / H;
+    });
 
     function resize() {
       W = canvas.width = window.innerWidth;
       H = canvas.height = window.innerHeight;
-      pts = Array.from({ length: W < 600 ? 20 : 42 }, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: Math.random() * 1.6 + 0.5,
-        vx: (Math.random() - 0.5) * 0.2,
-        vy: -Math.random() * 0.3 - 0.08,
-        a: Math.random() * 0.4 + 0.1
-      }));
     }
 
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      for (const p of pts) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
-        if (p.x < -10) p.x = W + 10;
-        if (p.x > W + 10) p.x = -10;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${p.a})`;
-        ctx.fill();
+    function drawRibbon(baseY, amp, freq, speed, phase, colorStart, colorEnd, lineWidth) {
+      ctx.save();
+      ctx.beginPath();
+      const mouseInfluence = (cursor.y - 0.5) * 90;
+
+      for (let x = -40; x <= W + 40; x += 16) {
+        const nx = x / W;
+        const wave1 = Math.sin(nx * freq + t * speed + phase) * amp;
+        const wave2 = Math.cos(nx * (freq * 0.55) - t * (speed * 0.7) + phase) * (amp * 0.55);
+        const distCursor = Math.abs(nx - cursor.x);
+        const pull = Math.exp(-distCursor * distCursor * 8) * mouseInfluence;
+        const y = baseY + wave1 + wave2 + pull;
+
+        if (x === -40) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
       }
-      requestAnimationFrame(draw);
+
+      const grad = ctx.createLinearGradient(0, 0, W, 0);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(0.25, colorStart);
+      grad.addColorStop(0.75, colorEnd);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = lineWidth;
+      ctx.filter = 'blur(26px)';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function render() {
+      t += 0.012;
+      cursor.x += (cursor.tx - cursor.x) * 0.05;
+      cursor.y += (cursor.ty - cursor.y) * 0.05;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Мягкое световое пятно за курсором
+      const gx = cursor.x * W;
+      const gy = cursor.y * H;
+      const spot = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * 0.42);
+      spot.addColorStop(0, 'rgba(255, 204, 0, 0.07)');
+      spot.addColorStop(0.45, 'rgba(56, 189, 248, 0.045)');
+      spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = spot;
+      ctx.fillRect(0, 0, W, H);
+
+      // Шелковистые световые волны
+      drawRibbon(H * 0.28, 55, 3.2, 0.8, 0.0, 'rgba(56, 189, 248, 0.22)', 'rgba(129, 140, 248, 0.18)', 70);
+      drawRibbon(H * 0.52, 65, 2.6, 0.65, 2.1, 'rgba(255, 204, 0, 0.16)', 'rgba(56, 189, 248, 0.16)', 85);
+      drawRibbon(H * 0.76, 50, 3.5, 0.9, 4.2, 'rgba(148, 163, 184, 0.16)', 'rgba(255, 204, 0, 0.14)', 65);
+
+      requestAnimationFrame(render);
     }
 
     window.addEventListener('resize', resize);
     resize();
-    draw();
+    render();
   </script>
 </body>
 </html>
