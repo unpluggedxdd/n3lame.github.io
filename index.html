@@ -11,12 +11,13 @@
   <style>
     :root {
       --bg: #050507;
-      --glass: rgba(22, 23, 28, 0.54);
-      --glass-hover: rgba(36, 38, 46, 0.72);
-      --stroke: rgba(255, 255, 255, 0.12);
-      --stroke-hi: rgba(255, 255, 255, 0.28);
-      --text: #f5f5f7;
-      --muted: #98989f;
+      /* Настоящий Apple Liquid Glass: высокая прозрачность + насыщение фона + зеркальная кромка */
+      --liquid-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.07) 100%);
+      --liquid-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0.12) 100%);
+      --rim-top: rgba(255, 255, 255, 0.32);
+      --rim-side: rgba(255, 255, 255, 0.14);
+      --text: #ffffff;
+      --muted: rgba(235, 235, 245, 0.62);
       --ym: #ffcc00;
       --spring: cubic-bezier(0.32, 1.35, 0.58, 1);
       --apple-ease: cubic-bezier(0.25, 1, 0.5, 1);
@@ -44,18 +45,16 @@
       user-select: none;
     }
 
-    /* =========================================================================
-       ЖИВОЙ ФОН: РАЗМЫТАЯ ОБЛОЖКА FIREWALL + СТЕКЛЯННЫЕ СФЕРЫ APPLE MUSIC
-       ========================================================================= */
+    /* Насыщенный живой фон из обложки firewall, чтобы стекло красиво преломляло цвета */
     .artwork-bg {
       position: fixed;
-      inset: -12%;
+      inset: -10%;
       z-index: 0;
       background-size: cover;
       background-position: center;
-      filter: blur(85px) saturate(145%) brightness(0.42);
-      transform: scale(1.08);
-      animation: bgBreathe 18s ease-in-out infinite alternate;
+      filter: blur(75px) saturate(185%) brightness(0.62);
+      transform: scale(1.06);
+      animation: bgFloat 20s ease-in-out infinite alternate;
       pointer-events: none;
     }
 
@@ -63,14 +62,14 @@
       position: fixed;
       inset: 0;
       z-index: 0;
-      background: radial-gradient(circle at 50% 45%, rgba(5, 5, 8, 0.25) 0%, rgba(5, 5, 8, 0.85) 100%);
+      background: radial-gradient(circle at 50% 45%, rgba(8, 10, 14, 0.18) 0%, rgba(4, 5, 8, 0.78) 100%);
       pointer-events: none;
     }
 
-    @keyframes bgBreathe {
-      0% { transform: scale(1.08) translate(0, 0) rotate(0deg); }
-      50% { transform: scale(1.15) translate(-2%, 1.5%) rotate(2deg); }
-      100% { transform: scale(1.1) translate(2%, -1.5%) rotate(-2deg); }
+    @keyframes bgFloat {
+      0% { transform: scale(1.06) translate(0, 0) rotate(0deg); }
+      50% { transform: scale(1.14) translate(-2%, 1.5%) rotate(2deg); }
+      100% { transform: scale(1.09) translate(2%, -1.5%) rotate(-2deg); }
     }
 
     #spheres-canvas {
@@ -82,6 +81,20 @@
       pointer-events: none;
     }
 
+    /* Миксин кристального Apple Liquid Glass */
+    .liquid-panel {
+      background: var(--liquid-bg);
+      backdrop-filter: blur(44px) saturate(210%);
+      -webkit-backdrop-filter: blur(44px) saturate(210%);
+      border: 1px solid var(--rim-side);
+      border-top: 1px solid var(--rim-top);
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.25);
+    }
+
     /* iPadOS световой курсор */
     .ipad-cursor {
       position: fixed;
@@ -90,7 +103,7 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       pointer-events: none;
       z-index: 999;
       transform: translate(-50%, -50%);
@@ -101,7 +114,7 @@
     .ipad-cursor.active {
       width: 44px;
       height: 44px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.09);
     }
 
     /* Dynamic Island */
@@ -127,12 +140,13 @@
       gap: 10px;
       padding: 10px 18px;
       border-radius: 999px;
-      background: #0a0a0c;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.9);
+      background: rgba(10, 10, 14, 0.85);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
       font-size: 13px;
       font-weight: 500;
-      color: #f5f5f7;
+      color: #ffffff;
     }
 
     .island-dot {
@@ -152,9 +166,7 @@
     .f-2 { animation: fadeIn 0.7s 0.08s var(--apple-ease) both; }
     .f-3 { animation: fadeIn 0.7s 0.16s var(--apple-ease) both; }
 
-    /* =========================================================================
-       ЕДИНЫЙ ЦЕЛЬНЫЙ МАКЕТ БЕЗ ОТДЕЛЬНЫХ ПОЛОС СВЕРХУ И СНИЗУ
-       ========================================================================= */
+    /* Единый цельный макет */
     .layout {
       position: relative;
       z-index: 2;
@@ -165,7 +177,7 @@
       gap: 20px;
     }
 
-    /* Крупный верхний стеклянный блок артиста (вместо узкой полоски) */
+    /* Верхний блок артиста */
     .artist-banner {
       display: flex;
       align-items: center;
@@ -173,11 +185,6 @@
       gap: 20px;
       padding: 20px 24px;
       border-radius: 28px;
-      background: var(--glass);
-      backdrop-filter: blur(36px) saturate(180%);
-      -webkit-backdrop-filter: blur(36px) saturate(180%);
-      border: 1px solid var(--stroke);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .artist-left {
@@ -191,8 +198,8 @@
       height: 64px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
     .artist-name {
@@ -213,14 +220,14 @@
     }
 
     .artist-bio a {
-      color: #e5e7eb;
+      color: #ffffff;
       text-decoration: none;
       font-weight: 500;
-      transition: color 0.2s;
+      transition: opacity 0.2s;
     }
 
     .artist-bio a:hover {
-      color: #ffffff;
+      opacity: 0.75;
     }
 
     /* iOS Segmented Control */
@@ -230,8 +237,9 @@
       align-items: center;
       padding: 4px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15);
     }
 
     .seg-thumb {
@@ -240,7 +248,8 @@
       bottom: 4px;
       left: 4px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       transition: transform 0.35s var(--spring), width 0.35s var(--spring);
       pointer-events: none;
     }
@@ -251,7 +260,7 @@
       padding: 8px 16px;
       font-size: 13.5px;
       font-weight: 500;
-      color: #d1d5db;
+      color: rgba(255, 255, 255, 0.85);
       text-decoration: none;
       transition: color 0.2s;
     }
@@ -272,7 +281,7 @@
       font-weight: 600;
       letter-spacing: -0.01em;
       text-decoration: none;
-      box-shadow: 0 8px 24px rgba(255, 204, 0, 0.22);
+      box-shadow: 0 8px 26px rgba(255, 204, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.6);
       transition: transform 0.3s var(--spring), background 0.2s;
     }
 
@@ -306,14 +315,15 @@
       height: 360px;
       border-radius: 28px;
       overflow: hidden;
-      border: 1px solid var(--stroke);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.55);
       transform-style: preserve-3d;
       transition: transform 0.2s ease-out, border-color 0.3s;
     }
 
     .cover-box:hover {
-      border-color: var(--stroke-hi);
+      border-color: rgba(255, 255, 255, 0.5);
     }
 
     .cover-img {
@@ -326,13 +336,13 @@
 
     .cover-box.info-open .cover-img {
       transform: scale(1.06);
-      filter: blur(20px) brightness(0.45);
+      filter: blur(22px) brightness(0.45);
     }
 
     .cover-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.92) 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.3) 55%, rgba(0,0,0,0.9) 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -353,9 +363,9 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(20, 20, 24, 0.65);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       color: #ffffff;
       font-size: 13.5px;
       font-weight: 600;
@@ -367,7 +377,7 @@
     }
 
     .info-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.28);
       transform: scale(1.08);
     }
 
@@ -397,12 +407,12 @@
       justify-content: space-between;
       align-items: center;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
       font-size: 14px;
     }
 
-    .d-row span:first-child { color: var(--muted); }
-    .d-row span:last-child { color: #ffffff; font-weight: 500; }
+    .d-row span:first-child { color: rgba(255, 255, 255, 0.65); }
+    .d-row span:last-child { color: #ffffff; font-weight: 600; }
 
     .rel-tag {
       font-size: 12.5px;
@@ -422,18 +432,13 @@
 
     .rel-sub {
       font-size: 14px;
-      color: #d1d5db;
+      color: rgba(255, 255, 255, 0.85);
     }
 
     /* Блок таймера и пресейва */
     .presave-card {
       padding: 18px 20px;
       border-radius: 26px;
-      background: var(--glass);
-      backdrop-filter: blur(36px) saturate(180%);
-      -webkit-backdrop-filter: blur(36px) saturate(180%);
-      border: 1px solid var(--stroke);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -456,14 +461,15 @@
     .t-pill {
       padding: 5px 9px;
       border-radius: 9px;
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #ffffff;
       font-size: 13px;
       font-weight: 600;
     }
 
     .t-pill small {
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.6);
       font-weight: 400;
       margin-left: 2px;
     }
@@ -481,6 +487,7 @@
       font-size: 15px;
       font-weight: 600;
       text-decoration: none;
+      box-shadow: 0 8px 24px rgba(255, 204, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.6);
       transition: transform 0.3s var(--spring), background 0.2s;
     }
 
@@ -493,7 +500,7 @@
       transform: scale(0.97);
     }
 
-    /* Правая колонка: Стеклянные карточки и встроенные соцсети/контакты */
+    /* Правая колонка */
     .right-col {
       display: flex;
       flex-direction: column;
@@ -528,19 +535,14 @@
       padding: 20px;
       min-height: 112px;
       border-radius: 24px;
-      background: var(--glass);
-      backdrop-filter: blur(36px) saturate(180%);
-      -webkit-backdrop-filter: blur(36px) saturate(180%);
-      border: 1px solid var(--stroke);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
       text-decoration: none;
       color: var(--text);
       transition: transform 0.35s var(--spring), background 0.25s, border-color 0.25s;
     }
 
     .glass-card:hover {
-      background: var(--glass-hover);
-      border-color: var(--stroke-hi);
+      background: var(--liquid-hover);
+      border-color: rgba(255, 255, 255, 0.35);
       transform: translateY(-2px);
     }
 
@@ -560,7 +562,7 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 500;
-      color: #d1d5db;
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .ym-dot {
@@ -568,6 +570,7 @@
       height: 8px;
       border-radius: 50%;
       background: var(--ym);
+      box-shadow: 0 0 8px var(--ym);
     }
 
     .gc-title {
@@ -590,19 +593,14 @@
       justify-content: space-between;
       padding: 15px 17px;
       border-radius: 18px;
-      background: var(--glass);
-      backdrop-filter: blur(32px) saturate(170%);
-      -webkit-backdrop-filter: blur(32px) saturate(170%);
-      border: 1px solid var(--stroke);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
       text-decoration: none;
       color: var(--text);
       transition: transform 0.35s var(--spring), background 0.2s, border-color 0.2s;
     }
 
     .tile:hover {
-      background: var(--glass-hover);
-      border-color: var(--stroke-hi);
+      background: var(--liquid-hover);
+      border-color: rgba(255, 255, 255, 0.35);
       transform: translateY(-2px);
     }
 
@@ -639,7 +637,7 @@
     }
 
     .chev {
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.55);
       font-size: 12px;
       transition: transform 0.25s var(--spring), color 0.2s;
     }
@@ -649,7 +647,7 @@
       transform: translate(2px, -2px);
     }
 
-    /* Встроенный стеклянный блок соцсетей и контактов прямо в сетку */
+    /* Встроенный стеклянный док соцсетей и контактов */
     .contact-dock {
       display: flex;
       align-items: center;
@@ -658,10 +656,6 @@
       gap: 12px;
       padding: 15px 20px;
       border-radius: 20px;
-      background: var(--glass);
-      backdrop-filter: blur(32px) saturate(170%);
-      -webkit-backdrop-filter: blur(32px) saturate(170%);
-      border: 1px solid var(--stroke);
       font-size: 13.5px;
       color: var(--muted);
     }
@@ -674,15 +668,15 @@
     }
 
     .contact-dock a, .copy-el {
-      color: #e5e7eb;
+      color: rgba(255, 255, 255, 0.9);
       text-decoration: none;
       font-weight: 500;
       cursor: pointer;
-      transition: color 0.2s;
+      transition: opacity 0.2s;
     }
 
     .contact-dock a:hover, .copy-el:hover {
-      color: #ffffff;
+      opacity: 0.7;
     }
 
     @media (max-width: 960px) {
@@ -699,7 +693,7 @@
   </style>
 </head>
 <body>
-  <!-- Живой размытый фон из обложки firewall + стеклянные сферы -->
+  <!-- Насыщенный живой фон из обложки firewall + стеклянные линзы -->
   <div class="artwork-bg" id="artwork-bg"></div>
   <div class="artwork-vignette"></div>
   <canvas id="spheres-canvas"></canvas>
@@ -715,10 +709,9 @@
     </div>
   </div>
 
-  <!-- Единый цельный макет на весь экран -->
+  <!-- Единый цельный макет -->
   <div class="layout">
-    <!-- Крупная верхняя карточка артиста -->
-    <header class="artist-banner f-1">
+    <header class="artist-banner liquid-panel f-1">
       <div class="artist-left">
         <img class="ava" id="ava-img" src="firewall.png" alt="n3lame" />
         <div>
@@ -744,9 +737,8 @@
       <a class="ym-hero-btn interactive" id="nav-ym" href="#">Слушать в Яндекс Музыке ↗</a>
     </header>
 
-    <!-- Основная сетка -->
     <main class="main-grid">
-      <!-- Левая колонка: Обложка + Таймер -->
+      <!-- Левая колонка -->
       <div class="left-col f-2">
         <div class="cover-box interactive" id="cover-box">
           <button class="info-btn" id="info-btn" title="О релизе">i</button>
@@ -763,11 +755,11 @@
             <div class="d-row"><span>Исполнитель</span><span>n3lame</span></div>
             <div class="d-row"><span>Лейбл</span><span>nolameclub</span></div>
             <div class="d-row"><span>Дата выхода</span><span>2 января 2027</span></div>
-            <div class="d-row"><span>Основная площадка</span><span>Яндекс Музыка</span></div>
+            <div class="d-row"><span>Площадки</span><span>Все стриминги</span></div>
           </div>
         </div>
 
-        <div class="presave-card">
+        <div class="presave-card liquid-panel">
           <div class="timer-line">
             <span id="timer-label">До выхода релиза</span>
             <div class="timer-boxes" id="timer-boxes">
@@ -786,7 +778,7 @@
         <div class="f-2">
           <div class="sec-lbl">Яндекс Музыка</div>
           <div class="cards-2">
-            <a class="glass-card interactive" id="link-yandex" href="#">
+            <a class="glass-card liquid-panel interactive" id="link-yandex" href="#">
               <div class="gc-top">
                 <span class="ym-tag"><span class="ym-dot"></span>Артист</span>
                 <span class="chev">↗</span>
@@ -797,7 +789,7 @@
               </div>
             </a>
 
-            <a class="glass-card interactive" id="link-label-ym" href="#">
+            <a class="glass-card liquid-panel interactive" id="link-label-ym" href="#">
               <div class="gc-top">
                 <span class="ym-tag"><span class="ym-dot"></span>Лейбл</span>
                 <span class="chev">↗</span>
@@ -813,27 +805,27 @@
         <div class="f-3">
           <div class="sec-lbl">Другие площадки</div>
           <div class="cards-3">
-            <a class="tile interactive" id="link-soundcloud" href="#">
+            <a class="tile liquid-panel interactive" id="link-soundcloud" href="#">
               <span class="tile-l"><span class="dot" style="background:#ff5500"></span>SoundCloud</span>
               <span class="chev">↗</span>
             </a>
-            <a class="tile interactive" id="link-vkmusic" href="#">
+            <a class="tile liquid-panel interactive" id="link-vkmusic" href="#">
               <span class="tile-l"><span class="dot" style="background:#0077ff"></span>VK Music</span>
               <span class="chev">↗</span>
             </a>
-            <a class="tile interactive" id="link-spotify" href="#">
+            <a class="tile liquid-panel interactive" id="link-spotify" href="#">
               <span class="tile-l"><span class="dot" style="background:#1ed760"></span>Spotify</span>
               <span class="chev">↗</span>
             </a>
-            <a class="tile interactive" id="link-youtube" href="#">
+            <a class="tile liquid-panel interactive" id="link-youtube" href="#">
               <span class="tile-l"><span class="dot" style="background:#ff0033"></span>YouTube</span>
               <span class="chev">↗</span>
             </a>
-            <a class="tile interactive" id="link-genius" href="#">
+            <a class="tile liquid-panel interactive" id="link-genius" href="#">
               <span class="tile-l"><span class="dot" style="background:#ffff64"></span>Genius</span>
               <span class="chev">↗</span>
             </a>
-            <a class="tile interactive" id="link-tg-music" href="#">
+            <a class="tile liquid-panel interactive" id="link-tg-music" href="#">
               <span class="tile-l"><span class="dot" style="background:#38bdf8"></span>Telegram</span>
               <span class="chev">↗</span>
             </a>
@@ -843,14 +835,14 @@
         <div class="f-3">
           <div class="sec-lbl">Проекты</div>
           <div class="cards-2">
-            <a class="tile interactive" id="link-beats" href="#">
+            <a class="tile liquid-panel interactive" id="link-beats" href="#">
               <div>
                 <div class="p-title">lame beats</div>
                 <div class="p-sub">Биты · Битпаки</div>
               </div>
               <span class="chev">↗</span>
             </a>
-            <a class="tile interactive" id="link-bio" href="#">
+            <a class="tile liquid-panel interactive" id="link-bio" href="#">
               <div>
                 <div class="p-title">BIO</div>
                 <div class="p-sub">Навигатор и юзернеймы</div>
@@ -860,8 +852,7 @@
           </div>
         </div>
 
-        <!-- Встроенный стеклянный док соцсетей и контактов -->
-        <div class="contact-dock f-3">
+        <div class="contact-dock liquid-panel f-3">
           <div class="dock-group">
             <a class="interactive" id="link-tg" href="#">Telegram ↗</a>
             <a class="interactive" id="link-vk" href="#">VK Паблик ↗</a>
@@ -931,7 +922,7 @@
       }
     });
 
-    // Подгрузка обложки firewall.png на аватарку, карточку и живой размытый фон
+    // Подгрузка обложки firewall.png
     const avaImg = document.getElementById('ava-img');
     const heroImg = document.getElementById('hero-img');
     const artBg = document.getElementById('artwork-bg');
@@ -952,7 +943,7 @@
     };
     applyCover(files[0] + '?v=' + Date.now());
 
-    // Тактильный отклик (Web Audio Taptic Click)
+    // Тактильный звук Apple Taptic Click
     let audioCtx;
     function tickSound(freq = 640, dur = 0.016) {
       try {
@@ -961,7 +952,7 @@
         const gain = audioCtx.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.022, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -1080,25 +1071,25 @@
     tick();
     setInterval(tick, 1000);
 
-    // Плавные стеклянные сферы поверх размытой обложки
+    // Стеклянные капли Liquid Glass с яркой кромкой
     const canvas = document.getElementById('spheres-canvas');
     const ctx = canvas.getContext('2d');
     let W, H, list = [];
 
-    class Sphere {
+    class LiquidDrop {
       constructor(init) { this.reset(init); }
       reset(init) {
-        this.r = Math.random() * 55 + 20;
+        this.r = Math.random() * 52 + 18;
         this.x = Math.random() * W;
         this.y = init ? Math.random() * H : H + this.r + 30;
-        this.vy = Math.random() * 0.35 + 0.12;
+        this.vy = Math.random() * 0.32 + 0.12;
         this.p = Math.random() * Math.PI * 2;
-        this.a = Math.random() * 0.14 + 0.05;
+        this.a = Math.random() * 0.2 + 0.08;
       }
       step() {
         this.p += 0.008;
         this.y -= this.vy;
-        this.x += Math.sin(this.p) * 0.28;
+        this.x += Math.sin(this.p) * 0.25;
         if (this.y < -this.r - 40) this.reset(false);
       }
       draw() {
@@ -1106,17 +1097,28 @@
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
         const g = ctx.createRadialGradient(
-          this.x - this.r * 0.32, this.y - this.r * 0.32, this.r * 0.05,
+          this.x - this.r * 0.35, this.y - this.r * 0.35, this.r * 0.05,
           this.x, this.y, this.r
         );
-        g.addColorStop(0, `rgba(255, 255, 255, ${this.a})`);
-        g.addColorStop(0.65, `rgba(255, 255, 255, ${this.a * 0.2})`);
-        g.addColorStop(1, `rgba(255, 255, 255, ${this.a * 0.5})`);
+        g.addColorStop(0, `rgba(255, 255, 255, ${this.a * 1.2})`);
+        g.addColorStop(0.55, `rgba(255, 255, 255, ${this.a * 0.15})`);
+        g.addColorStop(0.92, `rgba(255, 255, 255, ${this.a * 0.45})`);
+        g.addColorStop(1, `rgba(255, 255, 255, ${this.a * 0.85})`);
         ctx.fillStyle = g;
         ctx.fill();
-        ctx.lineWidth = 0.7;
-        ctx.strokeStyle = `rgba(255, 255, 255, ${this.a * 0.5})`;
+
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${this.a * 0.75})`;
         ctx.stroke();
+
+        // Стеклянный блик сверху слева
+        ctx.beginPath();
+        ctx.ellipse(
+          this.x - this.r * 0.34, this.y - this.r * 0.34,
+          this.r * 0.24, this.r * 0.11, -Math.PI / 4, 0, Math.PI * 2
+        );
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.a * 1.5})`;
+        ctx.fill();
         ctx.restore();
       }
     }
@@ -1124,7 +1126,7 @@
     function resize() {
       W = canvas.width = window.innerWidth;
       H = canvas.height = window.innerHeight;
-      list = Array.from({ length: W < 600 ? 10 : 18 }, () => new Sphere(true));
+      list = Array.from({ length: W < 600 ? 9 : 16 }, () => new LiquidDrop(true));
     }
 
     function loop() {
