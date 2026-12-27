@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12110f" />
   <title>n3lame — firewall</title>
   <link id="favicon" rel="icon" type="image/png" href="firewall.png" />
   <link rel="preload" as="image" href="firewall.png" />
+  <meta property="og:title" content="n3lame — firewall (02.01)" />
+  <meta property="og:description" content="Новый сингл 2 января · Слушать в Яндекс Музыке, биты и соцсети артиста" />
+  <meta property="og:image" content="https://n3lame.ru" />
+  <meta property="og:url" content="https://n3lame.ru" />
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -32,7 +37,6 @@
     }
 
     body {
-      /* Мгновенный градиент в цветах обложки до загрузки картинки — никакого чёрного экрана */
       background:
         radial-gradient(circle at 30% 25%, rgba(168, 158, 142, 0.32), transparent 55%),
         radial-gradient(circle at 75% 70%, rgba(120, 114, 104, 0.28), transparent 60%),
@@ -42,14 +46,13 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      padding: 16px 24px 24px;
+      align-items: center;
+      padding: 28px 24px;
       overflow-x: hidden;
       position: relative;
       user-select: none;
     }
 
-    /* Фон обложки грузится сразу из CSS без ожидания JS */
     .artwork-bg {
       position: fixed;
       inset: -10%;
@@ -86,7 +89,6 @@
       pointer-events: none;
     }
 
-    /* Кристальный Apple Liquid Glass со световым бликом при наведении */
     .liquid-panel {
       position: relative;
       overflow: hidden;
@@ -119,7 +121,6 @@
       left: 150%;
     }
 
-    /* iPadOS световой курсор */
     .ipad-cursor {
       position: fixed;
       top: 0;
@@ -141,10 +142,9 @@
       background: rgba(255, 255, 255, 0.09);
     }
 
-    /* Dynamic Island */
     .island-wrap {
       position: fixed;
-      top: 14px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%) translateY(-80px) scale(0.88);
       z-index: 100;
@@ -182,15 +182,15 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .f-1 { animation: fadeIn 0.55s var(--apple-ease) both; }
-    .f-2 { animation: fadeIn 0.55s 0.06s var(--apple-ease) both; }
-    .f-3 { animation: fadeIn 0.55s 0.12s var(--apple-ease) both; }
+    .f-1 { animation: fadeIn 0.6s var(--apple-ease) both; }
+    .f-2 { animation: fadeIn 0.6s 0.07s var(--apple-ease) both; }
+    .f-3 { animation: fadeIn 0.6s 0.14s var(--apple-ease) both; }
 
-    /* Единый цельный макет, подтянутый выше к верху экрана */
+    /* Идеальная центровка по экрану */
     .layout {
       position: relative;
       z-index: 2;
@@ -198,17 +198,16 @@
       max-width: 1180px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
     }
 
-    /* Верхний блок артиста */
     .artist-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding: 18px 24px;
-      border-radius: 26px;
+      padding: 20px 24px;
+      border-radius: 28px;
     }
 
     .artist-left {
@@ -218,8 +217,8 @@
     }
 
     .ava {
-      width: 62px;
-      height: 62px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid rgba(255, 255, 255, 0.35);
@@ -230,7 +229,7 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      font-size: 25px;
+      font-size: 26px;
       font-weight: 700;
       letter-spacing: -0.03em;
       color: #ffffff;
@@ -254,7 +253,6 @@
       opacity: 0.75;
     }
 
-    /* iOS Segmented Control */
     .seg-bar {
       position: relative;
       display: flex;
@@ -318,7 +316,6 @@
       transform: scale(0.96);
     }
 
-    /* Основная двуколоночная сетка */
     .main-grid {
       display: grid;
       grid-template-columns: 420px 1fr;
@@ -326,7 +323,6 @@
       align-items: stretch;
     }
 
-    /* Левая колонка: Обложка + Таймер */
     .left-col {
       display: flex;
       flex-direction: column;
@@ -377,6 +373,64 @@
     .cover-box.info-open .cover-overlay {
       opacity: 0;
       pointer-events: none;
+    }
+
+    /* Кнопка сниппета слева сверху на обложке */
+    .snippet-btn {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s var(--spring), background 0.2s;
+    }
+
+    .snippet-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: scale(1.04);
+    }
+
+    .snippet-btn:active {
+      transform: scale(0.95);
+    }
+
+    .eq-mini {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .eq-mini span {
+      width: 2px;
+      height: 4px;
+      background: #ffffff;
+      border-radius: 1px;
+      transition: height 0.2s;
+    }
+
+    .snippet-btn.playing .eq-mini span {
+      background: var(--ym);
+      animation: eqAnim 0.7s ease-in-out infinite;
+    }
+
+    .snippet-btn.playing .eq-mini span:nth-child(2) { animation-delay: 0.18s; }
+    .snippet-btn.playing .eq-mini span:nth-child(3) { animation-delay: 0.34s; }
+
+    @keyframes eqAnim {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
     }
 
     .info-btn {
@@ -459,7 +513,6 @@
       color: rgba(255, 255, 255, 0.85);
     }
 
-    /* Блок таймера и пресейва */
     .presave-card {
       padding: 18px 20px;
       border-radius: 26px;
@@ -524,7 +577,6 @@
       transform: scale(0.97);
     }
 
-    /* Правая колонка */
     .right-col {
       display: flex;
       flex-direction: column;
@@ -640,11 +692,16 @@
       font-weight: 500;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+    .plat-svg {
+      width: 16px;
+      height: 16px;
+      color: rgba(255, 255, 255, 0.78);
       flex-shrink: 0;
+      transition: color 0.2s;
+    }
+
+    .tile:hover .plat-svg {
+      color: #ffffff;
     }
 
     .p-title {
@@ -671,7 +728,6 @@
       transform: translate(2px, -2px);
     }
 
-    /* Встроенный стеклянный док соцсетей и контактов */
     .contact-dock {
       display: flex;
       align-items: center;
@@ -717,15 +773,12 @@
   </style>
 </head>
 <body>
-  <!-- Фон грузится сразу без чёрного экрана -->
   <div class="artwork-bg" id="artwork-bg"></div>
   <div class="artwork-vignette"></div>
   <canvas id="spheres-canvas"></canvas>
 
-  <!-- iPadOS световой курсор -->
   <div class="ipad-cursor" id="cursor"></div>
 
-  <!-- Dynamic Island -->
   <div class="island-wrap" id="island">
     <div class="dynamic-island">
       <span class="island-dot"></span>
@@ -733,7 +786,9 @@
     </div>
   </div>
 
-  <!-- Единый цельный макет -->
+  <!-- Скрытый аудиоплеер для сниппета (положи snippet.mp3 рядом с index.html, если захочешь) -->
+  <audio id="snippet-audio" src="snippet.mp3" preload="none"></audio>
+
   <div class="layout">
     <header class="artist-banner liquid-panel f-1">
       <div class="artist-left">
@@ -765,6 +820,10 @@
       <!-- Левая колонка -->
       <div class="left-col f-2">
         <div class="cover-box interactive" id="cover-box">
+          <button class="snippet-btn" id="snippet-btn" title="Слушать отрывок">
+            <span class="eq-mini"><span></span><span></span><span></span></span>
+            <span id="snippet-label">Сниппет</span>
+          </button>
           <button class="info-btn" id="info-btn" title="О релизе">i</button>
           <img class="cover-img" id="hero-img" src="firewall.png" alt="firewall" />
 
@@ -830,27 +889,50 @@
           <div class="sec-lbl">Другие площадки</div>
           <div class="cards-3">
             <a class="tile liquid-panel interactive" id="link-soundcloud" href="#">
-              <span class="tile-l"><span class="dot" style="background:#ff5500"></span>SoundCloud</span>
+              <span class="tile-l">
+                <svg class="plat-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.56 8.87V17h8.76c1.85 0 3.35-1.5 3.35-3.35 0-1.7-1.27-3.1-2.92-3.32-.47-2.43-2.61-4.26-5.17-4.26-1.69 0-3.19.8-4.02 2.04v.76zm-2.16.86v7.27h1.14V9.73H9.4zm-2.14 1.65v5.62h1.14v-5.62H7.26zm-2.14 1.25v4.37h1.14v-4.37H5.12zm-2.14 1.15v3.22h1.14v-3.22H2.98z"/></svg>
+                SoundCloud
+              </span>
               <span class="chev">↗</span>
             </a>
+
             <a class="tile liquid-panel interactive" id="link-vkmusic" href="#">
-              <span class="tile-l"><span class="dot" style="background:#0077ff"></span>VK Music</span>
+              <span class="tile-l">
+                <svg class="plat-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.16 18.9c-6.08 0-9.55-4.17-9.69-11.1h3.05c.1 5.09 2.34 7.24 4.12 7.69V7.8h2.87v4.39c1.76-.19 3.61-2.19 4.23-4.39h2.87c-.48 2.71-2.48 4.71-3.91 5.54 1.43.67 3.71 2.41 4.58 5.56h-3.16c-.68-2.11-2.37-3.75-4.61-3.97v3.97h-.35z"/></svg>
+                VK Music
+              </span>
               <span class="chev">↗</span>
             </a>
+
             <a class="tile liquid-panel interactive" id="link-spotify" href="#">
-              <span class="tile-l"><span class="dot" style="background:#1ed760"></span>Spotify</span>
+              <span class="tile-l">
+                <svg class="plat-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.21c3.82-.87 7.1-.5 9.73 1.11.29.18.38.56.21.85zm1.22-2.73a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.57 11.24 1.33.37.22.48.7.25 1.07zm.11-2.84C14.7 8.94 9.38 8.76 6.3 9.7a.94.94 0 1 1-.54-1.79c3.54-1.07 9.41-.86 13.12 1.34a.94.94 0 0 1-.96 1.6z"/></svg>
+                Spotify
+              </span>
               <span class="chev">↗</span>
             </a>
+
             <a class="tile liquid-panel interactive" id="link-youtube" href="#">
-              <span class="tile-l"><span class="dot" style="background:#ff0033"></span>YouTube</span>
+              <span class="tile-l">
+                <svg class="plat-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.51 2.51 0 0 0-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42a2.51 2.51 0 0 0-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81a2.51 2.51 0 0 0 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42a2.51 2.51 0 0 0 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+                YouTube
+              </span>
               <span class="chev">↗</span>
             </a>
+
             <a class="tile liquid-panel interactive" id="link-genius" href="#">
-              <span class="tile-l"><span class="dot" style="background:#ffff64"></span>Genius</span>
+              <span class="tile-l">
+                <svg class="plat-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V3zm1 4v6h5v-2h-3V7h-2z"/></svg>
+                Genius
+              </span>
               <span class="chev">↗</span>
             </a>
+
             <a class="tile liquid-panel interactive" id="link-tg-music" href="#">
-              <span class="tile-l"><span class="dot" style="background:#38bdf8"></span>Telegram</span>
+              <span class="tile-l">
+                <svg class="plat-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.66 3.72L2.94 10.55c-1.21.48-1.2 1.16-.22 1.46l4.55 1.42 10.53-6.64c.5-.3.95-.14.58.19l-8.53 7.7-.31 4.69c.46 0 .66-.21.92-.46l2.21-2.15 4.6 3.4c.85.47 1.46.23 1.67-.79l3.02-14.23c.31-1.24-.47-1.8-1.3-1.42z"/></svg>
+                Telegram
+              </span>
               <span class="chev">↗</span>
             </a>
           </div>
@@ -946,7 +1028,6 @@
       }
     });
 
-    // Подстраховка форматов картинки (без перезаписи в первую секунду, чтобы не мигало)
     const heroImg = document.getElementById('hero-img');
     const avaImg = document.getElementById('ava-img');
     const artBg = document.getElementById('artwork-bg');
@@ -979,6 +1060,34 @@
       el.addEventListener('click', () => tickSound(460, 0.022));
     });
 
+    // Мини-плеер сниппета на обложке
+    const snippetBtn = document.getElementById('snippet-btn');
+    const snippetLabel = document.getElementById('snippet-label');
+    const snippetAudio = document.getElementById('snippet-audio');
+    let isPlaying = false;
+
+    snippetBtn.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      isPlaying = !isPlaying;
+      snippetBtn.classList.toggle('playing', isPlaying);
+      snippetLabel.textContent = isPlaying ? 'Пауза' : 'Сниппет';
+
+      if (isPlaying) {
+        snippetAudio.play().catch(() => {
+          notify('Добавь snippet.mp3 в папку сайта для звука');
+        });
+      } else {
+        snippetAudio.pause();
+      }
+    });
+
+    snippetAudio.addEventListener('ended', () => {
+      isPlaying = false;
+      snippetBtn.classList.remove('playing');
+      snippetLabel.textContent = 'Сниппет';
+    });
+
     // iOS Segmented Control
     const segBar = document.getElementById('seg-bar');
     const segThumb = document.getElementById('seg-thumb');
@@ -997,7 +1106,7 @@
       segBar.addEventListener('mouseleave', () => moveThumb(segBtns[0]));
     }
 
-    // Кнопка "i" (детали трека на обложке)
+    // Кнопка "i" (детали трека)
     const coverBox = document.getElementById('cover-box');
     const infoBtn = document.getElementById('info-btn');
     infoBtn.addEventListener('click', e => {
@@ -1020,12 +1129,12 @@
       coverBox.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
     });
 
-    // Плавный курсор iPadOS + координаты для реакции пузырьков
+    // Курсор iPadOS
     const cursor = document.getElementById('cursor');
     let cx = -100, cy = -100, tx = -100, ty = -100;
 
     window.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
-    document.querySelectorAll('.interactive, .seg-btn').forEach(el => {
+    document.querySelectorAll('.interactive, .seg-btn, .snippet-btn').forEach(el => {
       el.addEventListener('mouseenter', () => cursor.classList.add('active'));
       el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
     });
@@ -1048,7 +1157,7 @@
       islandMsg.textContent = msg;
       island.classList.add('show');
       clearTimeout(timerId);
-      timerId = setTimeout(() => island.classList.remove('show'), 2200);
+      timerId = setTimeout(() => island.classList.remove('show'), 2400);
     }
 
     document.getElementById('mail').onclick = () => {
@@ -1084,9 +1193,7 @@
     tick();
     setInterval(tick, 1000);
 
-    // =========================================================================
-    // ИНТЕРАКТИВНЫЕ СТЕКЛЯННЫЕ ПУЗЫРЬКИ (РЕАГИРУЮТ НА КУРСОР И ЛОПАЮТСЯ ПО КЛИКУ)
-    // =========================================================================
+    // Интерактивные стеклянные пузырьки
     const canvas = document.getElementById('spheres-canvas');
     const ctx = canvas.getContext('2d');
     let W, H, list = [], ripples = [];
@@ -1108,7 +1215,6 @@
         this.y -= (this.vy + this.boostY);
         this.x += Math.sin(this.p) * 0.25 + this.vx;
 
-        // Реакция на курсор (мягко уплывают в сторону)
         const dx = this.x - tx;
         const dy = this.y - ty;
         const dist = Math.hypot(dx, dy);
@@ -1155,7 +1261,6 @@
       }
     }
 
-    // Клик по пустому фону лопает пузырик с волной и звуком
     window.addEventListener('click', e => {
       if (e.target.closest('.liquid-panel, .cover-box, a, button')) return;
       for (let i = 0; i < list.length; i++) {
@@ -1179,7 +1284,6 @@
       ctx.clearRect(0, 0, W, H);
       list.forEach(s => { s.step(); s.draw(); });
 
-      // Отрисовка волн от лопнувших пузырьков
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
         rp.r += 2.8;
@@ -1201,3 +1305,4 @@
   </script>
 </body>
 </html>
+
