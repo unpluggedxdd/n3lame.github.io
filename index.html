@@ -11,8 +11,7 @@
   <style>
     :root {
       --bg: #030305;
-      --glass: rgba(20, 21, 27, 0.54);
-      --glass-hover: rgba(34, 36, 46, 0.72);
+      --glass: rgba(20, 21, 27, 0.52);
       --stroke: rgba(255, 255, 255, 0.1);
       --stroke-hi: rgba(255, 255, 255, 0.24);
       --text: #f5f5f7;
@@ -43,7 +42,6 @@
       user-select: none;
     }
 
-    /* Живой современный фон: шелковистые световые волны + зерно */
     #fluid-canvas {
       position: fixed;
       inset: 0;
@@ -51,15 +49,6 @@
       height: 100%;
       z-index: 0;
       pointer-events: none;
-    }
-
-    .oled-grain {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     /* iOS Dynamic Island уведомление */
@@ -106,7 +95,6 @@
       font-weight: 900;
     }
 
-    /* Анимация появления */
     @keyframes reveal {
       from { opacity: 0; transform: translateY(18px) scale(0.985); filter: blur(10px); }
       to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
@@ -117,30 +105,28 @@
     .r-3 { animation: reveal 0.75s 0.16s var(--ease-apple) both; }
     .r-4 { animation: reveal 0.75s 0.24s var(--ease-apple) both; }
 
-    /* Верхняя панель (Apple Glass Header) */
+    /* =========================================================================
+       ПОЛНОШИРИННАЯ APPLE-ПАНЕЛЬ СВЕРХУ (БЕЗ ПУСТОТЫ ПО БОКАМ)
+       ========================================================================= */
     .topbar {
-      position: relative;
-      z-index: 10;
+      position: sticky;
+      top: 0;
+      z-index: 20;
       width: 100%;
-      max-width: 1120px;
-      margin: 20px auto 0;
-      padding: 0 24px;
+      background: rgba(10, 11, 15, 0.68);
+      backdrop-filter: blur(36px) saturate(180%);
+      -webkit-backdrop-filter: blur(36px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .header-dock {
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding: 14px 18px 14px 20px;
-      border-radius: 28px;
-      background: rgba(16, 17, 23, 0.62);
-      backdrop-filter: blur(40px) saturate(180%);
-      -webkit-backdrop-filter: blur(40px) saturate(180%);
-      border: 1px solid var(--stroke);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
     .brand-group {
@@ -151,8 +137,8 @@
 
     .ava-box {
       position: relative;
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       flex-shrink: 0;
     }
@@ -163,32 +149,25 @@
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
 
     .online-ring {
       position: absolute;
-      bottom: 1px;
-      right: 1px;
+      bottom: 0;
+      right: 0;
       width: 12px;
       height: 12px;
       border-radius: 50%;
       background: #30d158;
-      border: 2px solid #121319;
-      box-shadow: 0 0 8px rgba(48, 209, 88, 0.7);
-    }
-
-    .brand-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+      border: 2px solid #0a0b0f;
+      box-shadow: 0 0 8px rgba(48, 209, 88, 0.8);
     }
 
     .brand-name {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: #ffffff;
@@ -198,11 +177,9 @@
       font-size: 13px;
       font-weight: 500;
       color: var(--muted);
-      letter-spacing: -0.01em;
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
     }
 
     .label-inline {
@@ -223,8 +200,8 @@
     }
 
     .nav-item {
-      padding: 10px 15px;
-      border-radius: 14px;
+      padding: 9px 15px;
+      border-radius: 12px;
       font-size: 14px;
       font-weight: 600;
       color: #d1d5db;
@@ -245,87 +222,88 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 22px;
-      border-radius: 16px;
+      padding: 11px 22px;
+      border-radius: 14px;
       background: var(--ym);
       color: #050507;
       font-size: 14px;
       font-weight: 700;
-      letter-spacing: -0.01em;
       text-decoration: none;
-      box-shadow: 0 8px 24px rgba(255, 204, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      box-shadow: 0 6px 22px rgba(255, 204, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.5);
       transition: transform 0.35s var(--spring), background 0.2s, box-shadow 0.2s;
     }
 
     .ym-main-btn:hover {
       background: #ffd633;
-      box-shadow: 0 12px 32px rgba(255, 204, 0, 0.38);
+      box-shadow: 0 10px 28px rgba(255, 204, 0, 0.38);
     }
 
     .ym-main-btn:active {
       transform: scale(0.95) !important;
     }
 
-    /* Центральная сцена (1 экран) */
+    /* =========================================================================
+       ШИРОКАЯ СЦЕНА (1280px)
+       ========================================================================= */
     .stage {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 1120px;
+      max-width: 1280px;
       margin: auto;
-      padding: 18px 24px;
+      padding: 24px 32px;
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 28px;
+      grid-template-columns: 440px 1fr;
+      gap: 32px;
       align-items: stretch;
     }
 
-    /* Левая колонка: Обложка firewall с подсветкой и 3D-физикой */
+    /* Левая колонка: Чистая 3D-обложка firewall + Таймер + Кнопка */
     .hero-wrap {
       position: relative;
       display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
     .cover-backlight {
       position: absolute;
-      inset: 16px;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      height: 360px;
       border-radius: 32px;
       background-size: cover;
       background-position: center;
-      filter: blur(44px) saturate(165%);
-      opacity: 0.44;
+      filter: blur(48px) saturate(165%);
+      opacity: 0.42;
       z-index: 0;
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition: opacity 0.4s ease;
     }
 
     .hero-wrap:hover .cover-backlight {
-      opacity: 0.65;
-      transform: scale(1.03);
+      opacity: 0.64;
     }
 
-    .hero-card {
+    .hero-cover-card {
       position: relative;
       z-index: 1;
       width: 100%;
-      min-height: 440px;
-      border-radius: 30px;
+      height: 350px;
+      border-radius: 28px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       text-decoration: none;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       transform-style: preserve-3d;
       transition: transform 0.18s ease-out, border-color 0.3s ease;
     }
 
-    .hero-card:hover {
+    .hero-cover-card:hover {
       border-color: rgba(255, 204, 0, 0.55);
-    }
-
-    .hero-card:active {
-      transform: scale(0.985) !important;
     }
 
     .hero-photo {
@@ -337,7 +315,7 @@
       transition: transform 0.7s var(--ease-apple);
     }
 
-    .hero-card:hover .hero-photo {
+    .hero-cover-card:hover .hero-photo {
       transform: scale(1.04);
     }
 
@@ -345,37 +323,37 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 55%);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.22), transparent 55%);
       opacity: 0;
       transition: opacity 0.3s;
     }
 
-    .hero-card:hover .glare {
+    .hero-cover-card:hover .glare {
       opacity: 1;
     }
 
-    .hero-content {
+    .hero-overlay {
       position: relative;
       z-index: 2;
-      padding: 28px;
-      background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 8, 0.62) 35%, rgba(5, 5, 8, 0.96) 100%);
+      padding: 24px;
+      background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 8, 0.45) 45%, rgba(5, 5, 8, 0.94) 100%);
     }
 
     .release-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(255, 204, 0, 0.16);
+      background: rgba(255, 204, 0, 0.18);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 204, 0, 0.38);
+      border: 1px solid rgba(255, 204, 0, 0.4);
       color: var(--ym);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .pulse {
@@ -393,62 +371,70 @@
     }
 
     .track-name {
-      font-size: 46px;
+      font-size: 44px;
       font-weight: 800;
       letter-spacing: -0.04em;
       color: #ffffff;
       line-height: 1;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .track-sub {
       font-size: 14px;
       color: #d1d5db;
-      margin-bottom: 14px;
     }
 
-    /* Прогресс-бар релиза */
-    .progress-wrap {
-      margin-bottom: 18px;
-    }
-
-    .progress-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 600;
-      color: #a1a1aa;
-      margin-bottom: 6px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 78%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255, 204, 0, 0.6), var(--ym));
+    /* Отдельный стеклянный блок таймера и кнопки пресейва (не перекрывает обложку!) */
+    .release-dock {
       position: relative;
-      overflow: hidden;
+      z-index: 1;
+      padding: 16px 18px;
+      border-radius: 24px;
+      background: rgba(22, 23, 30, 0.62);
+      backdrop-filter: blur(30px) saturate(160%);
+      -webkit-backdrop-filter: blur(30px) saturate(160%);
+      border: 1px solid var(--stroke);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .progress-fill::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
-      animation: shimmer 2.2s infinite;
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
     }
 
-    @keyframes shimmer {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
+    .timer-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .timer-digits {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .t-box {
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .t-box span {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 11px;
+      margin-left: 2px;
     }
 
     .presave-btn {
@@ -457,27 +443,33 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      height: 50px;
-      border-radius: 16px;
+      height: 48px;
+      border-radius: 15px;
       background: var(--ym);
       color: #050507;
       font-size: 15px;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      box-shadow: 0 10px 28px rgba(255, 204, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(255, 204, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.55);
       transition: background 0.2s, transform 0.35s var(--spring);
     }
 
-    .hero-card:hover .presave-btn {
+    .presave-btn:hover {
       background: #ffd633;
     }
 
-    /* Правая колонка */
-    .right-stack {
+    .presave-btn:active {
+      transform: scale(0.96) !important;
+    }
+
+    /* =========================================================================
+       ПРАВАЯ ЧАСТЬ: РАЗНОУРОВНЕВАЯ APPLE-СЕТКА (НЕ ОДНООБРАЗНЫЕ КОРОБКИ)
+       ========================================================================= */
+    .right-col {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
     }
 
     .sec-head {
@@ -487,14 +479,86 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 9px;
+      margin-bottom: 10px;
       padding: 0 4px;
     }
 
-    .grid-2 {
+    /* Главные акценты: Яндекс Музыка + Лейбл nolameclub */
+    .featured-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .hero-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      min-height: 116px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 204, 0, 0.12), rgba(255, 255, 255, 0.03));
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      border: 1px solid rgba(255, 204, 0, 0.36);
+      text-decoration: none;
+      color: #ffffff;
+      overflow: hidden;
+      transition: transform 0.4s var(--spring), border-color 0.2s, background 0.2s;
+    }
+
+    .hero-tile:hover {
+      border-color: var(--ym);
+      background: linear-gradient(145deg, rgba(255, 204, 0, 0.18), rgba(255, 255, 255, 0.05));
+      transform: translateY(-2px);
+    }
+
+    .hero-tile:active {
+      transform: scale(0.97) !important;
+    }
+
+    .ht-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ym-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 204, 0, 0.18);
+      color: var(--ym);
+      border: 1px solid rgba(255, 204, 0, 0.35);
+    }
+
+    .ht-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 12px;
+      margin-bottom: 2px;
+    }
+
+    .ht-sub {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    /* Сетка площадок 3x2 */
+    .plat-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
+    }
+
+    /* Сетка проектов 2x1 */
+    .proj-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
     .apple-tile {
@@ -502,7 +566,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 15px 17px;
+      padding: 16px 18px;
       border-radius: 18px;
       background: rgba(255, 255, 255, 0.042);
       backdrop-filter: blur(28px) saturate(165%);
@@ -515,17 +579,17 @@
       transition: transform 0.4s var(--spring), background 0.2s, border-color 0.2s;
     }
 
-    .apple-tile::before {
+    .apple-tile::before, .hero-tile::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(220px circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.14), transparent 60%);
+      background: radial-gradient(240px circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.14), transparent 60%);
       opacity: 0;
       transition: opacity 0.25s;
       pointer-events: none;
     }
 
-    .apple-tile:hover::before {
+    .apple-tile:hover::before, .hero-tile:hover::before {
       opacity: 1;
     }
 
@@ -539,29 +603,12 @@
       transform: scale(0.96) !important;
     }
 
-    .apple-tile.ym-tile {
-      background: rgba(255, 204, 0, 0.08);
-      border-color: rgba(255, 204, 0, 0.36);
-    }
-
-    .apple-tile.ym-tile:hover {
-      background: rgba(255, 204, 0, 0.14);
-      border-color: var(--ym);
-    }
-
-    /* Широкая карточка лейбла на 2 колонки */
-    .apple-tile.full-span {
-      grid-column: 1 / -1;
-      margin-bottom: 10px;
-    }
-
     .tile-l {
       display: flex;
       align-items: center;
-      gap: 11px;
-      font-size: 14.5px;
+      gap: 10px;
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: -0.01em;
     }
 
     .dot {
@@ -571,27 +618,11 @@
       flex-shrink: 0;
     }
 
-    .proj-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 2px;
-    }
-
     .proj-t {
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 700;
       letter-spacing: -0.02em;
-    }
-
-    .ym-chip {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(255, 204, 0, 0.18);
-      color: var(--ym);
-      border: 1px solid rgba(255, 204, 0, 0.35);
+      margin-bottom: 2px;
     }
 
     .proj-d {
@@ -605,19 +636,25 @@
       transition: transform 0.3s var(--spring), color 0.2s;
     }
 
-    .apple-tile:hover .chev {
+    .apple-tile:hover .chev, .hero-tile:hover .chev {
       color: #ffffff;
       transform: translate(2px, -2px);
     }
 
-    /* Нижний футер */
+    /* Нижний футер на всю ширину */
     .footer-bar {
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 1120px;
-      margin: 0 auto 18px;
-      padding: 0 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(8, 9, 12, 0.45);
+      backdrop-filter: blur(20px);
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -630,29 +667,24 @@
     .foot-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
     }
 
     .foot-links a {
       color: #d1d5db;
       text-decoration: none;
       font-weight: 600;
-      transition: color 0.2s, transform 0.3s var(--spring);
-      display: inline-block;
+      transition: color 0.2s;
     }
 
     .foot-links a:hover {
       color: var(--ym);
     }
 
-    .foot-links a:active {
-      transform: scale(0.95);
-    }
-
     .foot-contacts {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
     }
 
     .foot-contacts a, .copy-trigger {
@@ -660,35 +692,28 @@
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      transition: color 0.2s, transform 0.3s var(--spring);
-      display: inline-block;
+      transition: color 0.2s;
     }
 
     .foot-contacts a:hover, .copy-trigger:hover {
       color: var(--ym);
     }
 
-    .copy-trigger:active {
-      transform: scale(0.95);
-    }
-
-    @media (max-width: 880px) {
+    @media (max-width: 980px) {
       .stage { grid-template-columns: 1fr; }
-      .hero-card { min-height: 340px; }
       .nav-item { display: none; }
     }
 
-    @media (max-width: 500px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .header-dock { padding: 12px 14px; }
-      .ym-main-btn { padding: 10px 14px; font-size: 13px; }
-      .footer-bar { flex-direction: column; align-items: center; text-align: center; }
+    @media (max-width: 600px) {
+      .header-inner, .stage, .footer-inner { padding-left: 16px; padding-right: 16px; }
+      .featured-row, .plat-grid-3, .proj-grid-2 { grid-template-columns: 1fr; }
+      .ym-main-btn { padding: 9px 14px; font-size: 13px; }
+      .footer-inner { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
 <body>
   <canvas id="fluid-canvas"></canvas>
-  <div class="oled-grain"></div>
 
   <!-- iOS Dynamic Island уведомление -->
   <div class="island-wrap" id="island">
@@ -698,15 +723,15 @@
     </div>
   </div>
 
-  <!-- Верхняя панель -->
+  <!-- Полноширинная верхняя панель -->
   <header class="topbar r-1">
-    <div class="header-dock">
+    <div class="header-inner">
       <div class="brand-group">
         <div class="ava-box">
           <img class="ava-img" id="nav-ava" src="firewall.png" alt="n3lame" />
           <span class="online-ring"></span>
         </div>
-        <div class="brand-meta">
+        <div>
           <div class="brand-name">
             <span>n3lame</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="#38bdf8">
@@ -731,44 +756,74 @@
 
   <!-- Главный экран -->
   <main class="stage">
-    <!-- Левая колонка: 3D-карточка релиза firewall -->
+    <!-- Левая колонка: Обложка + Отдельный блок таймера и пресейва -->
     <div class="hero-wrap r-2">
       <div class="cover-backlight" id="backlight"></div>
-      <a class="hero-card" id="link-presave" href="#">
+
+      <a class="hero-cover-card" id="link-cover" href="#">
         <img class="hero-photo" id="hero-img" src="firewall.png" alt="firewall" />
         <div class="glare" id="glare"></div>
-        <div class="hero-content">
+        <div class="hero-overlay">
           <div class="release-pill"><span class="pulse"></span>Новый сингл · 02.01</div>
           <div class="track-name">firewall</div>
           <div class="track-sub">Выход 2 января · Яндекс Музыка</div>
-
-          <div class="progress-wrap">
-            <div class="progress-labels">
-              <span>Анонс</span>
-              <span id="release-status">Релиз 2 января</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="progress-fill"></div>
-            </div>
-          </div>
-
-          <div class="presave-btn magnetic">Пресейв в Яндекс Музыке ↗</div>
         </div>
       </a>
+
+      <div class="release-dock">
+        <div class="timer-row">
+          <span class="timer-label" id="timer-caption">До выхода релиза</span>
+          <div class="timer-digits" id="timer-digits">
+            <div class="t-box" id="t-d">05<span>д</span></div>
+            <div class="t-box" id="t-h">08<span>ч</span></div>
+            <div class="t-box" id="t-m">00<span>м</span></div>
+            <div class="t-box" id="t-s">00<span>с</span></div>
+          </div>
+        </div>
+        <a class="presave-btn magnetic" id="link-presave" href="#">Пресейв в Яндекс Музыке ↗</a>
+      </div>
     </div>
 
-    <!-- Правая колонка: Площадки, Лейбл и Проекты -->
-    <div class="right-stack">
+    <!-- Правая колонка: Разноуровневые карточки -->
+    <div class="right-col">
+      <!-- Главный фокус: Артист и Лейбл в Яндекс Музыке -->
+      <div class="r-2">
+        <div class="sec-head">
+          <span>Главное в Яндекс Музыке</span>
+          <span>n3lame × nolameclub</span>
+        </div>
+        <div class="featured-row">
+          <a class="hero-tile" id="link-yandex" href="#">
+            <div class="ht-top">
+              <span class="ym-pill">Яндекс Музыка</span>
+              <span class="chev">↗</span>
+            </div>
+            <div>
+              <div class="ht-title">n3lame</div>
+              <div class="ht-sub">Карточка артиста и все треки</div>
+            </div>
+          </a>
+
+          <a class="hero-tile" id="link-label-ym" href="#">
+            <div class="ht-top">
+              <span class="ym-pill">Лейбл</span>
+              <span class="chev">↗</span>
+            </div>
+            <div>
+              <div class="ht-title">nolameclub</div>
+              <div class="ht-sub">Страница лейбла в Яндекс Музыке</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Остальные площадки -->
       <div class="r-3">
         <div class="sec-head">
-          <span>Слушать на площадках</span>
-          <span>n3lame</span>
+          <span>Другие площадки</span>
+          <span>STREAMING</span>
         </div>
-        <div class="grid-2">
-          <a class="apple-tile ym-tile" id="link-yandex" href="#">
-            <span class="tile-l"><span class="dot" style="background:#ffcc00"></span>Yandex Music</span>
-            <span class="chev">↗</span>
-          </a>
+        <div class="plat-grid-3">
           <a class="apple-tile" id="link-soundcloud" href="#">
             <span class="tile-l"><span class="dot" style="background:#ff5500"></span>SoundCloud</span>
             <span class="chev">↗</span>
@@ -782,35 +837,27 @@
             <span class="chev">↗</span>
           </a>
           <a class="apple-tile" id="link-youtube" href="#">
-            <span class="tile-l"><span class="dot" style="background:#ff0033"></span>YouTube Music</span>
+            <span class="tile-l"><span class="dot" style="background:#ff0033"></span>YouTube</span>
             <span class="chev">↗</span>
           </a>
           <a class="apple-tile" id="link-genius" href="#">
             <span class="tile-l"><span class="dot" style="background:#ffff64"></span>Genius</span>
             <span class="chev">↗</span>
           </a>
+          <a class="apple-tile" id="link-tg-music" href="#">
+            <span class="tile-l"><span class="dot" style="background:#38bdf8"></span>Telegram</span>
+            <span class="chev">↗</span>
+          </a>
         </div>
       </div>
 
+      <!-- Проекты -->
       <div class="r-4">
         <div class="sec-head">
-          <span>Лейбл и проекты</span>
-          <span>nolameclub</span>
+          <span>Проекты</span>
+          <span>ECOSYSTEM</span>
         </div>
-
-        <!-- Отдельная акцентная кнопка на лейбл в Яндекс Музыке -->
-        <a class="apple-tile ym-tile full-span" id="link-label-ym" href="#">
-          <div>
-            <div class="proj-title-row">
-              <span class="proj-t">nolameclub</span>
-              <span class="ym-chip">Яндекс Музыка</span>
-            </div>
-            <div class="proj-d">Официальный лейбл · Все релизы резидентов</div>
-          </div>
-          <span class="chev">↗</span>
-        </a>
-
-        <div class="grid-2">
+        <div class="proj-grid-2">
           <a class="apple-tile" id="link-beats" href="#">
             <div>
               <div class="proj-t">lame beats</div>
@@ -830,17 +877,19 @@
     </div>
   </main>
 
-  <!-- Футер -->
+  <!-- Полноширинный футер -->
   <footer class="footer-bar r-4">
-    <div class="foot-links">
-      <a id="link-tg" href="#">Telegram ↗</a>
-      <a id="link-vk" href="#">VK Паблик ↗</a>
-      <a id="link-tt" href="#">TikTok ↗</a>
-    </div>
-    <div class="foot-contacts">
-      <span>DM — <a id="link-dm" href="#">@lamenot</a></span>
-      <span class="copy-trigger" id="mail">n3lame@gmail.com</span>
-      <span class="copy-trigger" id="share-site">Поделиться</span>
+    <div class="footer-inner">
+      <div class="foot-links">
+        <a id="link-tg" href="#">Telegram ↗</a>
+        <a id="link-vk" href="#">VK Паблик ↗</a>
+        <a id="link-tt" href="#">TikTok ↗</a>
+      </div>
+      <div class="foot-contacts">
+        <span>DM — <a id="link-dm" href="#">@lamenot</a></span>
+        <span class="copy-trigger" id="mail">n3lame@gmail.com</span>
+        <span class="copy-trigger" id="share-site">Поделиться</span>
+      </div>
     </div>
   </footer>
 
@@ -872,6 +921,7 @@
       'nav-beats':      LINKS.beats,
       'nav-bio':        LINKS.bio,
       'nav-tg':         LINKS.tg,
+      'link-cover':     LINKS.presave,
       'link-presave':   LINKS.presave,
       'link-yandex':    LINKS.yandex,
       'link-label-ym':  LINKS.label_ym,
@@ -880,6 +930,7 @@
       'link-spotify':   LINKS.spotify,
       'link-youtube':   LINKS.youtube,
       'link-genius':    LINKS.genius,
+      'link-tg-music':  LINKS.tg,
       'link-beats':     LINKS.beats,
       'link-bio':       LINKS.bio,
       'link-tg':        LINKS.tg,
@@ -897,7 +948,7 @@
       }
     });
 
-    // Подгрузка обложки firewall.png + ambient-подсветка
+    // Подгрузка обложки firewall.png
     const navAva = document.getElementById('nav-ava');
     const heroImg = document.getElementById('hero-img');
     const backlight = document.getElementById('backlight');
@@ -918,37 +969,55 @@
     };
     applyCover(files[0] + '?v=' + Date.now());
 
-    // Прогресс-бар до 2 января 2027
-    const startTs = new Date('2026-12-20T00:00:00+03:00').getTime();
-    const endTs = new Date('2027-01-02T00:00:00+03:00').getTime();
-    const nowTs = Date.now();
-    const pct = Math.min(100, Math.max(15, Math.round(((nowTs - startTs) / (endTs - startTs)) * 100)));
-    document.getElementById('progress-fill').style.width = pct + '%';
-    if (nowTs >= endTs) {
-      document.getElementById('release-status').textContent = 'Трек вышел';
-    }
+    // Аккуратный живой таймер до 2 января 2027 00:00 МСК
+    const dropDate = new Date('2027-01-02T00:00:00+03:00').getTime();
+    const dEl = document.getElementById('t-d');
+    const hEl = document.getElementById('t-h');
+    const mEl = document.getElementById('t-m');
+    const sEl = document.getElementById('t-s');
 
-    // 3D-наклон и блик на баннере релиза
-    const banner = document.getElementById('link-presave');
+    function tickTimer() {
+      const diff = dropDate - Date.now();
+      if (diff <= 0) {
+        document.getElementById('timer-caption').textContent = 'Статус релиза';
+        document.getElementById('timer-digits').innerHTML = '<div class="t-box" style="color:#ffcc00">Уже вышел</div>';
+        document.getElementById('link-presave').textContent = 'Слушать в Яндекс Музыке ↗';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      dEl.innerHTML = `${String(d).padStart(2, '0')}<span>д</span>`;
+      hEl.innerHTML = `${String(h).padStart(2, '0')}<span>ч</span>`;
+      mEl.innerHTML = `${String(m).padStart(2, '0')}<span>м</span>`;
+      sEl.innerHTML = `${String(s).padStart(2, '0')}<span>с</span>`;
+    }
+    tickTimer();
+    setInterval(tickTimer, 1000);
+
+    // 3D-наклон и блик на обложке
+    const coverCard = document.getElementById('link-cover');
     const glare = document.getElementById('glare');
 
-    banner.addEventListener('mousemove', e => {
-      const rect = banner.getBoundingClientRect();
+    coverCard.addEventListener('mousemove', e => {
+      const rect = coverCard.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       const rx = ((y / rect.height) - 0.5) * -7;
       const ry = ((x / rect.width) - 0.5) * 7;
-      banner.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      coverCard.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
       glare.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
       glare.style.setProperty('--my', `${(y / rect.height) * 100}%`);
     });
 
-    banner.addEventListener('mouseleave', () => {
-      banner.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+    coverCard.addEventListener('mouseleave', () => {
+      coverCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
     });
 
     // Spotlight-подсветка внутри всех плиток
-    document.querySelectorAll('.apple-tile').forEach(tile => {
+    document.querySelectorAll('.apple-tile, .hero-tile').forEach(tile => {
       tile.addEventListener('mousemove', e => {
         const rect = tile.getBoundingClientRect();
         tile.style.setProperty('--x', `${e.clientX - rect.left}px`);
@@ -956,12 +1025,12 @@
       });
     });
 
-    // Магнитный эффект для главных кнопок
+    // Магнитные кнопки
     document.querySelectorAll('.magnetic').forEach(btn => {
       btn.addEventListener('mousemove', e => {
         const rect = btn.getBoundingClientRect();
-        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
-        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.2;
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.12;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
         btn.style.transform = `translate(${dx}px, ${dy}px)`;
       });
       btn.addEventListener('mouseleave', () => {
@@ -991,9 +1060,7 @@
       showIsland('Ссылка на сайт скопирована');
     };
 
-    // =========================================================================
-    // СОВРЕМЕННЫЙ ФОН: SPATIAL FLUID WAVES + ИНТЕРАКТИВНЫЙ КУРСОР
-    // =========================================================================
+    // Живой фон: Spatial Fluid Waves
     const canvas = document.getElementById('fluid-canvas');
     const ctx = canvas.getContext('2d');
     let W, H, t = 0;
@@ -1046,20 +1113,18 @@
 
       ctx.clearRect(0, 0, W, H);
 
-      // Мягкое световое пятно за курсором
       const gx = cursor.x * W;
       const gy = cursor.y * H;
       const spot = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * 0.42);
-      spot.addColorStop(0, 'rgba(255, 204, 0, 0.07)');
+      spot.addColorStop(0, 'rgba(255, 204, 0, 0.075)');
       spot.addColorStop(0.45, 'rgba(56, 189, 248, 0.045)');
       spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = spot;
       ctx.fillRect(0, 0, W, H);
 
-      // Шелковистые световые волны
-      drawRibbon(H * 0.28, 55, 3.2, 0.8, 0.0, 'rgba(56, 189, 248, 0.22)', 'rgba(129, 140, 248, 0.18)', 70);
-      drawRibbon(H * 0.52, 65, 2.6, 0.65, 2.1, 'rgba(255, 204, 0, 0.16)', 'rgba(56, 189, 248, 0.16)', 85);
-      drawRibbon(H * 0.76, 50, 3.5, 0.9, 4.2, 'rgba(148, 163, 184, 0.16)', 'rgba(255, 204, 0, 0.14)', 65);
+      drawRibbon(H * 0.25, 55, 3.2, 0.8, 0.0, 'rgba(56, 189, 248, 0.24)', 'rgba(129, 140, 248, 0.18)', 75);
+      drawRibbon(H * 0.52, 65, 2.6, 0.65, 2.1, 'rgba(255, 204, 0, 0.18)', 'rgba(56, 189, 248, 0.16)', 90);
+      drawRibbon(H * 0.78, 50, 3.5, 0.9, 4.2, 'rgba(148, 163, 184, 0.16)', 'rgba(255, 204, 0, 0.15)', 70);
 
       requestAnimationFrame(render);
     }
