@@ -24,17 +24,17 @@
       yandex:     "https://yandex.ru", // Карточка артиста n3lame в Яндекс Музыке
       label_ym:   "https://yandex.ru", // Страница лейбла nolameclub в Яндекс Музыке
       mastermind: "https://yandex.ru", // Ссылка на сингл mastermind (23.11.2026)
-      soundcloud: "https://soundcloud.com", // SoundCloud
-      vkmusic:    "https://vk.ru", // VK Music
-      spotify:    "https://spotify.com", // Spotify
-      youtube:    "https://youtube.com", // YouTube Music
-      genius:     "https://genius.com", // Genius
-      beats:      "https://t.me", // ТГ канал lame beats
-      bio_tg:     "https://t.me", // ТГ канал BIO (или закрытая ссылка https://t.me+...)
-      tg:         "https://t.me", // Основной ТГ канал n3lame
-      vk:         "https://vk.ru", // Паблик ВК
-      tt:         "https://tiktok.com", // TikTok
-      dm:         "https://t.me"  // Личка @lamenot
+      soundcloud: "https://soundcloud.com",  // SoundCloud
+      vkmusic:    "https://vk.ru",           // VK Music
+      spotify:    "https://spotify.com",// Spotify
+      youtube:    "https://youtube.com",     // YouTube Music
+      genius:     "https://genius.com",      // Genius
+      beats:      "https://t.me",            // ТГ канал lame beats
+      bio_tg:     "https://t.me",            // ТГ канал BIO (или закрытая ссылка https://t.me+...)
+      tg:         "https://t.me",            // Основной ТГ канал n3lame
+      vk:         "https://vk.ru",           // Паблик ВК
+      tt:         "https://tiktok.com",      // TikTok
+      dm:         "https://t.me"             // Личка @lamenot
     };
     // =========================================================================
   </script>
@@ -139,15 +139,7 @@
       white-space: nowrap;
     }
 
-    #spheres-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-      pointer-events: none;
-    }
-
+    #spheres-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
     .liquid-panel {
       position: relative;
       overflow: hidden;
@@ -157,10 +149,7 @@
       border: 1px solid var(--rim-side);
       border-top: 1px solid var(--rim-top);
       border-left: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.45),
-        inset 0 1px 1px rgba(255, 255, 255, 0.28),
-        inset 0 -1px 1px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.28), inset 0 -1px 1px rgba(0, 0, 0, 0.25);
     }
 
     .liquid-panel::after {
@@ -176,9 +165,7 @@
       pointer-events: none;
     }
 
-    .liquid-panel:hover::after {
-      left: 150%;
-    }
+    .liquid-panel:hover::after { left: 150%; }
 
     .ipad-cursor {
       position: fixed;
@@ -195,11 +182,7 @@
       mix-blend-mode: screen;
     }
 
-    .ipad-cursor.active {
-      width: 44px;
-      height: 44px;
-      background: rgba(255, 255, 255, 0.09);
-    }
+    .ipad-cursor.active { width: 44px; height: 44px; background: rgba(255, 255, 255, 0.09); }
 
     .island-wrap {
       position: fixed;
@@ -212,10 +195,7 @@
       transition: transform 0.5s var(--spring), opacity 0.3s ease;
     }
 
-    .island-wrap.show {
-      transform: translateX(-50%) translateY(0) scale(1);
-      opacity: 1;
-    }
+    .island-wrap.show { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
 
     .dynamic-island {
       display: flex;
@@ -232,85 +212,22 @@
       color: #ffffff;
     }
 
-    .island-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #30d158;
-      box-shadow: 0 0 8px #30d158;
-    }
+    .island-dot { width: 8px; height: 8px; border-radius: 50%; background: #30d158; box-shadow: 0 0 8px #30d158; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     .f-1 { animation: fadeIn 0.55s var(--apple-ease) both; }
     .f-2 { animation: fadeIn 0.55s 0.06s var(--apple-ease) both; }
     .f-3 { animation: fadeIn 0.55s 0.12s var(--apple-ease) both; }
 
-    /* Верхняя панель */
-    .top-wrap {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 1220px;
-    }
+    .top-wrap { position: relative; z-index: 10; width: 100%; max-width: 1220px; }
+    .artist-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 22px; border-radius: 26px; }
+    .artist-left { display: flex; align-items: center; gap: 16px; }
+    .ava { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 1.5px solid rgba(255, 255, 255, 0.35); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); flex-shrink: 0; }
+    .artist-name { display: flex; align-items: center; gap: 7px; font-size: 24px; font-weight: 700; letter-spacing: -0.03em; color: #ffffff; margin-bottom: 2px; }
+    .artist-bio { font-size: 13.5px; color: var(--muted); font-weight: 400; }
+    .artist-bio a { color: #ffffff; text-decoration: none; font-weight: 500; transition: opacity 0.2s; }
+    .artist-bio a:hover { opacity: 0.75; }
 
-    .artist-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 16px 22px;
-      border-radius: 26px;
-    }
-
-    .artist-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .ava {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      flex-shrink: 0;
-    }
-
-    .artist-name {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #ffffff;
-      margin-bottom: 2px;
-    }
-
-    .artist-bio {
-      font-size: 13.5px;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .artist-bio a {
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 500;
-      transition: opacity 0.2s;
-    }
-
-    .artist-bio a:hover {
-      opacity: 0.75;
-    }
-
-    /* iOS Segmented Control для вкладок: Главное / Био и История / Дискография */
     .seg-bar {
       position: relative;
       display: flex;
@@ -334,23 +251,8 @@
       pointer-events: none;
     }
 
-    .seg-btn {
-      position: relative;
-      z-index: 1;
-      padding: 8px 16px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.72);
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-      transition: color 0.2s;
-    }
-
-    .seg-btn.active, .seg-btn:hover {
-      color: #ffffff;
-    }
+    .seg-btn { position: relative; z-index: 1; padding: 8px 16px; font-size: 13.5px; font-weight: 500; color: rgba(255, 255, 255, 0.72); background: none; border: none; cursor: pointer; font-family: inherit; transition: color 0.2s; }
+    .seg-btn.active, .seg-btn:hover { color: #ffffff; }
 
     .ym-hero-btn {
       display: inline-flex;
@@ -370,62 +272,17 @@
       white-space: nowrap;
     }
 
-    .ym-hero-btn:hover {
-      background: #ffd633;
-      transform: scale(1.02);
-    }
+    .ym-hero-btn:hover { background: #ffd633; transform: scale(1.02); }
+    .ym-hero-btn:active { transform: scale(0.96); }
 
-    .ym-hero-btn:active {
-      transform: scale(0.96);
-    }
+    .view-section { position: relative; z-index: 3; width: 100%; max-width: 1220px; margin: auto 0; padding: 18px 0; display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.45s var(--apple-ease) both; }
 
-    /* Переключение экранов */
-    .view-section {
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      max-width: 1220px;
-      margin: auto 0;
-      padding: 18px 0;
-      display: none;
-    }
-
-    .view-section.active {
-      display: block;
-      animation: fadeIn 0.45s var(--apple-ease) both;
-    }
-    /* Сетка главного экрана */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 465px 1fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .left-col {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .flip-scene {
-      width: 100%;
-      height: 415px;
-      perspective: 1400px;
-      cursor: pointer;
-    }
-
-    .flip-card {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.75s var(--spring);
-    }
-
-    .flip-scene.flipped .flip-card {
-      transform: rotateY(180deg);
-    }
+    .main-grid { display: grid; grid-template-columns: 465px 1fr; gap: 24px; align-items: stretch; }
+    .left-col { display: flex; flex-direction: column; gap: 14px; }
+    .flip-scene { width: 100%; height: 415px; perspective: 1400px; cursor: pointer; }
+    .flip-card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.75s var(--spring); }
+    .flip-scene.flipped .flip-card { transform: rotateY(180deg); }
 
     .flip-face {
       position: absolute;
@@ -442,26 +299,9 @@
     }
 
     .face-front { background: #0c0c0f; }
-
-    .cover-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.6s var(--apple-ease);
-    }
-
+    .cover-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s var(--apple-ease); }
     .flip-scene:hover .cover-img { transform: scale(1.03); }
-
-    .glare-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.24), transparent 55%);
-      opacity: 0;
-      transition: opacity 0.25s;
-    }
-
+    .glare-layer { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.24), transparent 55%); opacity: 0; transition: opacity 0.25s; }
     .flip-scene:hover .glare-layer { opacity: 1; }
 
     .flip-hint {
@@ -483,41 +323,11 @@
       transition: background 0.2s, transform 0.3s var(--spring);
     }
 
-    .flip-scene:hover .flip-hint {
-      background: rgba(255, 255, 255, 0.22);
-      transform: scale(1.04);
-    }
-
-    .cover-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.28) 52%, rgba(0,0,0,0.92) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 28px;
-    }
-
-    .rel-tag {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ym);
-      margin-bottom: 4px;
-    }
-
-    .rel-title {
-      font-size: 46px;
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      color: #ffffff;
-      line-height: 1.02;
-      margin-bottom: 5px;
-    }
-
-    .rel-sub {
-      font-size: 14.5px;
-      color: rgba(255, 255, 255, 0.85);
-    }
+    .flip-scene:hover .flip-hint { background: rgba(255, 255, 255, 0.22); transform: scale(1.04); }
+    .cover-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.28) 52%, rgba(0,0,0,0.92) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; }
+    .rel-tag { font-size: 13px; font-weight: 600; color: var(--ym); margin-bottom: 4px; }
+    .rel-title { font-size: 46px; font-weight: 700; letter-spacing: -0.035em; color: #ffffff; line-height: 1.02; margin-bottom: 5px; }
+    .rel-sub { font-size: 14.5px; color: rgba(255, 255, 255, 0.85); }
 
     .face-back {
       transform: rotateY(180deg);
@@ -530,86 +340,20 @@
       justify-content: space-between;
     }
 
-    .back-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      padding-bottom: 14px;
-    }
-
-    .back-title {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .back-close {
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      font-size: 12px;
-      font-weight: 500;
-      color: #ffffff;
-    }
-
-    .specs-list {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-      margin: auto 0;
-    }
-
-    .spec-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-      padding-bottom: 11px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
+    .back-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding-bottom: 14px; }
+    .back-title { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .back-close { padding: 6px 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); font-size: 12px; font-weight: 500; color: #ffffff; }
+    .specs-list { display: flex; flex-direction: column; gap: 13px; margin: auto 0; }
+    .spec-item { display: flex; justify-content: space-between; align-items: center; font-size: 14px; padding-bottom: 11px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
     .spec-item:last-child { border-bottom: none; padding-bottom: 0; }
     .spec-item span:first-child { color: var(--muted); }
     .spec-item span:last-child { color: #ffffff; font-weight: 600; }
 
-    .presave-card {
-      padding: 16px 20px;
-      border-radius: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .timer-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .timer-boxes {
-      display: flex;
-      gap: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .t-pill {
-      padding: 5px 9px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .t-pill small {
-      color: rgba(255, 255, 255, 0.6);
-      font-weight: 400;
-      margin-left: 2px;
-    }
+    .presave-card { padding: 16px 20px; border-radius: 26px; display: flex; flex-direction: column; gap: 12px; }
+    .timer-line { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted); }
+    .timer-boxes { display: flex; gap: 6px; font-variant-numeric: tabular-nums; }
+    .t-pill { padding: 5px 9px; border-radius: 9px; background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(255, 255, 255, 0.14); color: #ffffff; font-size: 13px; font-weight: 600; }
+    .t-pill small { color: rgba(255, 255, 255, 0.6); font-weight: 400; margin-left: 2px; }
 
     .presave-btn {
       display: flex;
@@ -630,256 +374,59 @@
 
     .presave-btn:hover { background: #ffd633; transform: translateY(-1px); }
     .presave-btn:active { transform: scale(0.97); }
-
-    .right-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .sec-lbl {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--muted);
-      margin-bottom: 8px;
-      padding-left: 4px;
-    }
-
+    .right-col { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .sec-lbl { font-size: 12.5px; font-weight: 500; color: var(--muted); margin-bottom: 8px; padding-left: 4px; }
     .cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
-    .glass-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 20px;
-      min-height: 118px;
-      border-radius: 24px;
-      text-decoration: none;
-      color: var(--text);
-      transition: transform 0.35s var(--spring), background 0.25s, border-color 0.25s;
-    }
-
+    .glass-card { display: flex; flex-direction: column; justify-content: space-between; padding: 20px; min-height: 118px; border-radius: 24px; text-decoration: none; color: var(--text); transition: transform 0.35s var(--spring), background 0.25s, border-color 0.25s; }
     .glass-card:hover { background: var(--liquid-hover); border-color: rgba(255, 255, 255, 0.38); transform: translateY(-2px); }
     .glass-card:active { transform: scale(0.97); }
 
     .gc-top { display: flex; align-items: center; justify-content: space-between; }
-
-    .ym-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .ym-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ym);
-      box-shadow: 0 0 8px var(--ym);
-    }
-
-    .gc-title {
-      font-size: 21px;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      color: #ffffff;
-      margin-top: 12px;
-      margin-bottom: 2px;
-    }
-
+    .ym-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: rgba(255, 255, 255, 0.85); }
+    .ym-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ym); box-shadow: 0 0 8px var(--ym); }
+    .gc-title { font-size: 21px; font-weight: 600; letter-spacing: -0.025em; color: #ffffff; margin-top: 12px; margin-bottom: 2px; }
     .gc-sub { font-size: 13px; color: var(--muted); }
 
-    .tile {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 17px;
-      border-radius: 18px;
-      text-decoration: none;
-      color: var(--text);
-      transition: transform 0.35s var(--spring), background 0.2s, border-color 0.2s;
-    }
-
+    .tile { display: flex; align-items: center; justify-content: space-between; padding: 16px 17px; border-radius: 18px; text-decoration: none; color: var(--text); transition: transform 0.35s var(--spring), background 0.2s, border-color 0.2s; }
     .tile:hover { background: var(--liquid-hover); border-color: rgba(255, 255, 255, 0.38); transform: translateY(-2px); }
     .tile:active { transform: scale(0.96); }
 
     .tile-l { display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 500; }
-
-    .plat-icon {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
+    .plat-icon { width: 24px; height: 24px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .plat-icon svg { width: 15px; height: 15px; display: block; }
 
     .p-title { font-size: 15.5px; font-weight: 600; letter-spacing: -0.02em; color: #ffffff; margin-bottom: 2px; }
     .p-sub { font-size: 12.5px; color: var(--muted); }
-
     .chev { color: rgba(255, 255, 255, 0.55); font-size: 12px; transition: transform 0.25s var(--spring), color 0.2s; }
     .tile:hover .chev, .glass-card:hover .chev { color: #ffffff; transform: translate(2px, -2px); }
 
-    .contact-dock {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 16px 20px;
-      border-radius: 20px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
+    .contact-dock { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 16px 20px; border-radius: 20px; font-size: 13.5px; color: var(--muted); }
     .dock-group { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
     .contact-dock a, .copy-el { color: rgba(255, 255, 255, 0.9); text-decoration: none; font-weight: 500; cursor: pointer; transition: opacity 0.2s; }
     .contact-dock a:hover, .copy-el:hover { opacity: 0.7; }
 
-    /* =========================================================================
-       СТРАНИЦА «БИО И ИСТОРИЯ» + «ДИСКОГРАФИЯ» (В СТИЛЕ APPLE MUSIC)
-       ========================================================================= */
-    .bio-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 20px;
-    }
+    .bio-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
+    .article-card { padding: 28px; border-radius: 28px; display: flex; flex-direction: column; gap: 16px; user-select: text; }
+    .article-kicker { font-size: 12px; font-weight: 600; color: var(--ym); letter-spacing: 0.04em; text-transform: uppercase; }
+    .article-h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
+    .article-p { font-size: 15px; line-height: 1.65; color: rgba(255, 255, 255, 0.86); }
 
-    .article-card {
-      padding: 28px;
-      border-radius: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      user-select: text;
-    }
+    .timeline-card { padding: 24px; border-radius: 28px; display: flex; flex-direction: column; gap: 18px; }
+    .tl-item { padding-left: 16px; border-left: 2px solid rgba(255, 255, 255, 0.18); }
+    .tl-item.highlight { border-left-color: var(--ym); }
+    .tl-date { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+    .tl-title { font-size: 16px; font-weight: 600; color: #ffffff; margin-bottom: 4px; }
+    .tl-desc { font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.78); }
 
-    .article-kicker {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ym);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .article-h2 {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-    }
-
-    .article-p {
-      font-size: 15px;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.86);
-    }
-
-    .timeline-card {
-      padding: 24px;
-      border-radius: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .tl-item {
-      padding-left: 16px;
-      border-left: 2px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .tl-item.highlight {
-      border-left-color: var(--ym);
-    }
-
-    .tl-date {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-
-    .tl-title {
-      font-size: 16px;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .tl-desc {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    /* Дискография / История треков */
-    .disco-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .track-story-card {
-      padding: 24px;
-      border-radius: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .ts-badge {
-      display: inline-block;
-      width: fit-content;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .ts-badge.ym {
-      background: rgba(255, 204, 0, 0.18);
-      color: var(--ym);
-    }
-
-    .ts-title {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 6px;
-    }
-
-    .ts-text {
-      font-size: 14px;
-      line-height: 1.58;
-      color: rgba(255, 255, 255, 0.82);
-    }
-
-    .ts-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: 0.2s;
-    }
-
+    .disco-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .track-story-card { padding: 24px; border-radius: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .ts-badge { display: inline-block; width: fit-content; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); font-size: 11.5px; font-weight: 600; color: #ffffff; margin-bottom: 8px; }
+    .ts-badge.ym { background: rgba(255, 204, 0, 0.18); color: var(--ym); }
+    .ts-title { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 6px; }
+    .ts-text { font-size: 14px; line-height: 1.58; color: rgba(255, 255, 255, 0.82); }
+    .ts-btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.1); color: #ffffff; font-size: 13.5px; font-weight: 600; text-decoration: none; transition: 0.2s; }
     .ts-btn:hover { background: rgba(255, 255, 255, 0.2); }
     .ts-btn.ym-fill { background: var(--ym); color: #000000; }
 
@@ -933,7 +480,6 @@
     </div>
   </div>
 
-  <!-- Верхняя панель с переключением вкладок -->
   <div class="top-wrap f-1">
     <header class="artist-banner liquid-panel">
       <div class="artist-left">
@@ -961,10 +507,6 @@
       <a class="ym-hero-btn interactive" id="nav-ym" href="#">Слушать в Яндекс Музыке ↗</a>
     </header>
   </div>
-
-  <!-- =======================================================================
-       ВКЛАДКА 1: ГЛАВНОЕ
-       ======================================================================= -->
   <section class="view-section active" id="view-home">
     <div class="main-grid">
       <div class="left-col f-2">
@@ -1143,9 +685,6 @@
     </div>
   </section>
 
-  <!-- =======================================================================
-       ВКЛАДКА 2: БИОГРАФИЯ И ЛЕЙБЛ NOLAMECLUB
-       ======================================================================= -->
   <section class="view-section" id="view-bio">
     <div class="bio-grid">
       <article class="article-card liquid-panel">
@@ -1188,10 +727,6 @@
       </aside>
     </div>
   </section>
-
-  <!-- =======================================================================
-       ВКЛАДКА 3: ИСТОРИЯ ТРЕКОВ
-       ======================================================================= -->
   <section class="view-section" id="view-tracks">
     <div class="disco-grid">
       <article class="track-story-card liquid-panel">
@@ -1232,7 +767,6 @@
   <div class="bottom-spacer"></div>
 
   <script>
-    // Привязка всех ссылок из верхнего блока SITE_LINKS
     const bindings = {
       'nav-ym':          SITE_LINKS.yandex,
       'nav-label':       SITE_LINKS.label_ym,
@@ -1265,7 +799,6 @@
       }
     });
 
-    // Картинка обложки
     const heroImg = document.getElementById('hero-img');
     const avaImg = document.getElementById('ava-img');
     const artBg = document.getElementById('artwork-bg');
@@ -1275,11 +808,262 @@
       artBg.style.backgroundImage = "url('firewall.jpg')";
     };
 
-    // Тактильный отклик
     let audioCtx;
     function tickSound(freq = 640, dur = 0.016) {
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    document.querySelectorAll('.interactive, .seg-btn').forEach(el => {
+      el.addEventListener('mouseenter', () => tickSound(720, 0.012));
+      el.addEventListener('click', () => tickSound(460, 0.022));
+    });
+
+    const segBar = document.getElementById('seg-bar');
+    const segThumb = document.getElementById('seg-thumb');
+    const segBtns = document.querySelectorAll('.seg-btn');
+    const views = {
+      home: document.getElementById('view-home'),
+      bio: document.getElementById('view-bio'),
+      tracks: document.getElementById('view-tracks')
+    };
+
+    function moveThumb(el) {
+      const bRect = segBar.getBoundingClientRect();
+      const eRect = el.getBoundingClientRect();
+      segThumb.style.width = `${eRect.width}px`;
+      segThumb.style.transform = `translateX(${eRect.left - bRect.left - 4}px)`;
+    }
+
+    let activeBtn = segBtns[0];
+    if (activeBtn) moveThumb(activeBtn);
+
+    segBtns.forEach(btn => {
+      btn.addEventListener('mouseenter', () => moveThumb(btn));
+      btn.addEventListener('click', () => {
+        activeBtn = btn;
+        segBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        moveThumb(btn);
+        const tab = btn.getAttribute('data-tab');
+        Object.keys(views).forEach(k => views[k].classList.toggle('active', k === tab));
+      });
+    });
+
+    segBar.addEventListener('mouseleave', () => { if (activeBtn) moveThumb(activeBtn); });
+    window.addEventListener('resize', () => { if (activeBtn) moveThumb(activeBtn); });
+
+    const flipScene = document.getElementById('flip-scene');
+    const flipCard = document.getElementById('flip-card');
+    const glare = document.getElementById('glare');
+
+    flipScene.addEventListener('click', () => {
+      flipScene.classList.toggle('flipped');
+      flipCard.style.transform = '';
+      tickSound(540, 0.028);
+    });
+
+    flipScene.addEventListener('mousemove', e => {
+      if (flipScene.classList.contains('flipped') || window.innerWidth < 960) return;
+      const rect = flipScene.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = ((y / rect.height) - 0.5) * -9;
+      const ry = ((x / rect.width) - 0.5) * 9;
+      flipCard.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      glare.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+      glare.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+    });
+
+    flipScene.addEventListener('mouseleave', () => {
+      if (!flipScene.classList.contains('flipped')) flipCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+
+    const cursor = document.getElementById('cursor');
+    let cx = -100, cy = -100, tx = -100, ty = -100;
+
+    window.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+    document.querySelectorAll('.interactive, .seg-btn').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+    });
+
+    function animCursor() {
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      cursor.style.left = cx + 'px';
+      cursor.style.top = cy + 'px';
+      requestAnimationFrame(animCursor);
+    }
+    animCursor();
+
+    const island = document.getElementById('island');
+    const islandMsg = document.getElementById('island-msg');
+    let timerId;
+
+    function notify(msg) {
+      islandMsg.textContent = msg;
+      island.classList.add('show');
+      clearTimeout(timerId);
+      timerId = setTimeout(() => island.classList.remove('show'), 2200);
+    }
+
+    document.getElementById('mail').onclick = () => {
+      navigator.clipboard.writeText('n3lame@gmail.com');
+      notify('Почта скопирована в буфер');
+    };
+
+    document.getElementById('share').onclick = () => {
+      navigator.clipboard.writeText(window.location.href);
+      notify('Ссылка на сайт скопирована');
+    };
+
+    const dropTs = new Date('2027-01-02T00:00:00+03:00').getTime();
+    const giantDigits = document.getElementById('giant-digits');
+    const giantLabel = document.getElementById('giant-label');
+
+    function tick() {
+      const diff = dropTs - Date.now();
+      if (diff <= 0) {
+        document.getElementById('timer-label').textContent = 'Релиз вышел';
+        document.getElementById('timer-boxes').innerHTML = '<span class="t-pill">Доступно</span>';
+        document.getElementById('link-presave').textContent = 'Слушать в Яндекс Музыке ↗';
+        giantLabel.textContent = 'OUT NOW';
+        giantDigits.textContent = 'FIREWALL';
+        return;
+      }
+      const d = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      const h = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      const m = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+
+      document.getElementById('t-d').innerHTML = `${d}<small>д</small>`;
+      document.getElementById('t-h').innerHTML = `${h}<small>ч</small>`;
+      document.getElementById('t-m').innerHTML = `${m}<small>м</small>`;
+      document.getElementById('t-s').innerHTML = `${s}<small>с</small>`;
+      giantDigits.textContent = `${d}:${h}:${m}:${s}`;
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    const canvas = document.getElementById('spheres-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, list = [], ripples = [];
+
+    class LiquidDrop {
+      constructor(init) { this.reset(init); }
+      reset(init) {
+        this.r = Math.random() * 46 + 16;
+        this.x = Math.random() * W;
+        this.y = init ? Math.random() * H : H + this.r + 30;
+        this.vy = Math.random() * 0.35 + 0.14;
+        this.vx = 0;
+        this.boostY = 0;
+        this.p = Math.random() * Math.PI * 2;
+        this.a = Math.random() * 0.22 + 0.09;
+      }
+      step() {
+        this.p += 0.009;
+        this.y -= (this.vy + this.boostY);
+        this.x += Math.sin(this.p) * 0.25 + this.vx;
+
+        const dx = this.x - tx;
+        const dy = this.y - ty;
+        const dist = Math.hypot(dx, dy);
+        const zone = this.r + 130;
+
+        if (dist < zone && dist > 0) {
+          const force = (zone - dist) / zone;
+          this.vx += (dx / dist) * force * 0.35;
+          this.boostY -= (dy / dist) * force * 0.35;
+        }
+
+        this.vx *= 0.93;
+        this.boostY *= 0.93;
+        if (this.y < -this.r - 40) this.reset(false);
+      }
+      draw() {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        const g = ctx.createRadialGradient(
+          this.x - this.r * 0.35, this.y - this.r * 0.35, this.r * 0.05,
+          this.x, this.y, this.r
+        );
+        g.addColorStop(0, `rgba(255, 255, 255, ${this.a * 1.25})`);
+        g.addColorStop(0.55, `rgba(255, 255, 255, ${this.a * 0.16})`);
+        g.addColorStop(0.92, `rgba(255, 255, 255, ${this.a * 0.48})`);
+        g.addColorStop(1, `rgba(255, 255, 255, ${this.a * 0.88})`);
+        ctx.fillStyle = g;
+        ctx.fill();
+
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${this.a * 0.78})`;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(
+          this.x - this.r * 0.34, this.y - this.r * 0.34,
+          this.r * 0.24, this.r * 0.11, -Math.PI / 4, 0, Math.PI * 2
+        );
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.a * 1.55})`;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    window.addEventListener('click', e => {
+      if (e.target.closest('.liquid-panel, .flip-scene, a, button')) return;
+      for (let i = 0; i < list.length; i++) {
+        const b = list[i];
+        if (Math.hypot(e.clientX - b.x, e.clientY - b.y) <= b.r + 24) {
+          ripples.push({ x: b.x, y: b.y, r: b.r * 0.6, maxR: b.r * 2.1, a: 0.45 });
+          tickSound(920, 0.03);
+          b.reset(false);
+          break;
+        }
+      }
+    });
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      list = Array.from({ length: W < 600 ? 8 : 18 }, () => new LiquidDrop(true));
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, W, H);
+      list.forEach(s => { s.step(); s.draw(); });
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += 2.8;
+        rp.a *= 0.91;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${rp.a})`;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        if (rp.a < 0.02) ripples.splice(i, 1);
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    loop();
+  </script>
+</body>
+</html>
