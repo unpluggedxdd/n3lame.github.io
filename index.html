@@ -10,14 +10,16 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #040406;
-      --glass: rgba(255, 255, 255, 0.04);
-      --glass-strong: rgba(20, 21, 27, 0.65);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-bright: rgba(255, 255, 255, 0.24);
+      --bg: #030305;
+      --glass: rgba(24, 25, 32, 0.56);
+      --glass-hover: rgba(36, 38, 48, 0.72);
+      --stroke: rgba(255, 255, 255, 0.1);
+      --stroke-hi: rgba(255, 255, 255, 0.25);
       --text: #f5f5f7;
-      --muted: #8e8e93;
+      --muted: #86868b;
       --ym: #ffcc00;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -25,21 +27,23 @@
       margin: 0;
       padding: 0;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow-x: hidden;
       position: relative;
+      user-select: none;
     }
 
-    /* Живой анимированный фон */
+    /* Живой фон: глубокая аура + микрочастицы */
     #bg-canvas {
       position: fixed;
       inset: 0;
@@ -51,224 +55,343 @@
 
     .aurora {
       position: fixed;
-      inset: -20%;
+      inset: -15%;
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.16), transparent 45%),
-        radial-gradient(circle at 80% 70%, rgba(255, 204, 0, 0.12), transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.14), transparent 55%);
-      filter: blur(70px);
-      animation: auroraMove 14s ease-in-out infinite alternate;
+        radial-gradient(circle at 18% 20%, rgba(148, 163, 184, 0.14), transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(255, 204, 0, 0.11), transparent 45%),
+        radial-gradient(circle at 50% 45%, rgba(99, 102, 241, 0.12), transparent 55%);
+      filter: blur(80px);
+      animation: auroraFloat 16s ease-in-out infinite alternate;
     }
 
-    @keyframes auroraMove {
-      0% { transform: scale(1) translate(0, 0) rotate(0deg); }
-      50% { transform: scale(1.08) translate(2%, -2%) rotate(3deg); }
-      100% { transform: scale(1.03) translate(-2%, 2%) rotate(-2deg); }
+    @keyframes auroraFloat {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.06) translate(2%, -2%); }
     }
 
-    /* Анимация появления элементов */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px) scale(0.98); filter: blur(8px); }
+    /* iOS Dynamic Island уведомление сверху */
+    .island-wrap {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px) scale(0.85);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.5s var(--spring), opacity 0.35s ease;
+    }
+
+    .island-wrap.show {
+      transform: translateX(-50%) translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .dynamic-island {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .island-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #30d158;
+      color: #000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    /* Анимация плавного появления при открытии */
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(20px) scale(0.985); filter: blur(10px); }
       to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
 
-    .anim-1 { animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .anim-2 { animation: fadeUp 0.65s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .anim-3 { animation: fadeUp 0.65s 0.18s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .anim-4 { animation: fadeUp 0.65s 0.26s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .r-1 { animation: reveal 0.75s var(--ease-apple) both; }
+    .r-2 { animation: reveal 0.75s 0.08s var(--ease-apple) both; }
+    .r-3 { animation: reveal 0.75s 0.16s var(--ease-apple) both; }
+    .r-4 { animation: reveal 0.75s 0.24s var(--ease-apple) both; }
 
-    /* Верхняя плавающая панель */
+    /* =========================================================================
+       УВЕЛИЧЕННАЯ ВЕРХНЯЯ ПАНЕЛЬ (APPLE GLASS HEADER)
+       ========================================================================= */
     .topbar {
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 1060px;
-      margin: 18px auto 0;
-      padding: 0 20px;
+      max-width: 1120px;
+      margin: 22px auto 0;
+      padding: 0 24px;
     }
 
-    .nav-bar {
+    .header-dock {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 10px 14px 10px 18px;
-      border-radius: 999px;
-      background: rgba(15, 16, 21, 0.62);
-      backdrop-filter: blur(28px) saturate(160%);
-      -webkit-backdrop-filter: blur(28px) saturate(160%);
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      gap: 20px;
+      padding: 14px 18px 14px 20px;
+      border-radius: 28px;
+      background: rgba(18, 19, 25, 0.65);
+      backdrop-filter: blur(36px) saturate(180%);
+      -webkit-backdrop-filter: blur(36px) saturate(180%);
+      border: 1px solid var(--stroke);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
-    .nav-brand {
+    .brand-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
     }
 
-    .nav-ava {
-      width: 34px;
-      height: 34px;
+    .ava-box {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .ava-img {
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
 
-    .nav-title {
+    .online-ring {
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #30d158;
+      border: 2px solid #121319;
+      box-shadow: 0 0 8px rgba(48, 209, 88, 0.7);
+    }
+
+    .brand-meta {
       display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      flex-direction: column;
+      gap: 2px;
     }
 
-    .nav-sub {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .nav-links {
+    .brand-name {
       display: flex;
       align-items: center;
       gap: 6px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
     }
 
-    .nav-pill {
-      padding: 8px 14px;
-      border-radius: 999px;
+    .brand-role {
       font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-item {
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 14px;
       font-weight: 600;
       color: #d1d5db;
       text-decoration: none;
-      transition: 0.2s;
+      transition: background 0.2s, color 0.2s, transform 0.35s var(--spring);
     }
 
-    .nav-pill:hover {
+    .nav-item:hover {
       background: rgba(255, 255, 255, 0.08);
-      color: #fff;
+      color: #ffffff;
     }
 
-    .nav-ym {
-      padding: 9px 18px;
-      border-radius: 999px;
+    .nav-item:active {
+      transform: scale(0.95);
+    }
+
+    .ym-main-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 16px;
       background: var(--ym);
-      color: #09090b;
-      font-size: 13px;
+      color: #050507;
+      font-size: 14px;
       font-weight: 700;
+      letter-spacing: -0.01em;
       text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 18px rgba(255, 204, 0, 0.25);
+      box-shadow: 0 8px 24px rgba(255, 204, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.35s var(--spring), background 0.2s, box-shadow 0.2s;
     }
 
-    .nav-ym:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(255, 204, 0, 0.4);
+    .ym-main-btn:hover {
+      background: #ffd633;
+      box-shadow: 0 12px 32px rgba(255, 204, 0, 0.38);
     }
 
-    /* Центральная рабочая область без тяжёлой общей коробки (влезает в 1 экран) */
+    .ym-main-btn:active {
+      transform: scale(0.95) !important;
+    }
+
+    /* =========================================================================
+       ЦЕНТРАЛЬНАЯ СЦЕНА (1 ЭКРАН БЕЗ ПРОКРУТКИ)
+       ========================================================================= */
     .stage {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 1060px;
+      max-width: 1120px;
       margin: auto;
-      padding: 20px;
+      padding: 20px 24px;
       display: grid;
-      grid-template-columns: 1.08fr 1fr;
-      gap: 24px;
+      grid-template-columns: 1.06fr 1fr;
+      gap: 28px;
       align-items: stretch;
     }
 
-    /* Левая часть: огромный 3D-баннер релиза firewall */
-    .hero-banner {
+    /* Левая колонка: 3D-карточка релиза с живым свечением от обложки */
+    .hero-wrap {
       position: relative;
-      border-radius: 28px;
+      display: flex;
+    }
+
+    .cover-backlight {
+      position: absolute;
+      inset: 16px;
+      border-radius: 32px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(42px) saturate(160%);
+      opacity: 0.42;
+      z-index: 0;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .hero-wrap:hover .cover-backlight {
+      opacity: 0.62;
+      transform: scale(1.03);
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: 430px;
+      border-radius: 30px;
       overflow: hidden;
-      min-height: 410px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       transform-style: preserve-3d;
       transition: transform 0.18s ease-out, border-color 0.3s ease;
     }
 
-    .hero-banner:hover {
+    .hero-card:hover {
       border-color: rgba(255, 204, 0, 0.55);
     }
 
-    .hero-img {
+    .hero-card:active {
+      transform: scale(0.985) !important;
+    }
+
+    .hero-photo {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.7s var(--ease-apple);
     }
 
-    .hero-banner:hover .hero-img {
-      transform: scale(1.05);
+    .hero-card:hover .hero-photo {
+      transform: scale(1.04);
     }
 
-    .hero-shine {
+    .glare {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.18), transparent 55%);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 55%);
       opacity: 0;
       transition: opacity 0.3s;
     }
 
-    .hero-banner:hover .hero-shine {
+    .hero-card:hover .glare {
       opacity: 1;
     }
 
-    .hero-grad {
+    .hero-content {
       position: relative;
       z-index: 2;
       padding: 28px;
-      background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 8, 0.65) 38%, rgba(5, 5, 8, 0.96) 100%);
+      background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 8, 0.62) 35%, rgba(5, 5, 8, 0.96) 100%);
     }
 
-    .live-pill {
+    .release-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: rgba(255, 204, 0, 0.16);
-      border: 1px solid rgba(255, 204, 0, 0.4);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 204, 0, 0.38);
       color: var(--ym);
       font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
       margin-bottom: 10px;
     }
 
-    .pulse-dot {
+    .pulse {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--ym);
       box-shadow: 0 0 10px var(--ym);
-      animation: pulse 1.5s infinite;
+      animation: pulse 1.6s infinite;
     }
 
     @keyframes pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.4; }
+      50% { transform: scale(1.45); opacity: 0.35; }
     }
 
-    .hero-title {
-      font-size: 42px;
+    .track-name {
+      font-size: 46px;
       font-weight: 800;
       letter-spacing: -0.04em;
       color: #ffffff;
@@ -276,47 +399,95 @@
       margin-bottom: 6px;
     }
 
-    .hero-desc {
+    .track-sub {
       font-size: 14px;
       color: #d1d5db;
+      margin-bottom: 14px;
+    }
+
+    /* Тонкий Apple-прогрессбар до релиза 2 января */
+    .progress-wrap {
       margin-bottom: 18px;
     }
 
-    .hero-btn {
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: #a1a1aa;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 78%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 204, 0, 0.6), var(--ym));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+      animation: shimmer 2.2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .presave-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      height: 48px;
+      height: 50px;
       border-radius: 16px;
       background: var(--ym);
-      color: #09090b;
+      color: #050507;
       font-size: 15px;
       font-weight: 700;
-      transition: 0.2s;
-      box-shadow: 0 8px 25px rgba(255, 204, 0, 0.25);
+      letter-spacing: -0.01em;
+      box-shadow: 0 10px 28px rgba(255, 204, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: background 0.2s, transform 0.35s var(--spring);
     }
 
-    .hero-banner:hover .hero-btn {
+    .hero-card:hover .presave-btn {
       background: #ffd633;
-      transform: translateY(-2px);
     }
 
-    /* Правая часть: воздушные стеклянные плашки без общей рамки */
-    .right-col {
+    /* Правая колонка: Стеклянные кнопки с пружинной отдачей */
+    .right-stack {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
     }
 
-    .block-label {
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 8px;
-      padding-left: 4px;
+      margin-bottom: 10px;
+      padding: 0 4px;
     }
 
     .grid-2 {
@@ -325,149 +496,170 @@
       gap: 10px;
     }
 
-    /* Кнопка с живым Spotlight-свечением за курсором */
-    .spot-card {
+    .apple-tile {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 15px 16px;
+      padding: 16px 18px;
       border-radius: 18px;
-      background: rgba(255, 255, 255, 0.035);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--stroke);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
       text-decoration: none;
       color: #ffffff;
       overflow: hidden;
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s;
+      transition: transform 0.4s var(--spring), background 0.2s, border-color 0.2s;
     }
 
-    .spot-card::before {
+    .apple-tile::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(240px circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.12), transparent 60%);
+      background: radial-gradient(220px circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.13), transparent 60%);
       opacity: 0;
       transition: opacity 0.25s;
       pointer-events: none;
     }
 
-    .spot-card:hover::before {
+    .apple-tile:hover::before {
       opacity: 1;
     }
 
-    .spot-card:hover {
+    .apple-tile:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--stroke-hi);
       transform: translateY(-2px);
-      border-color: var(--border-bright);
     }
 
-    .spot-card.ym-card {
-      border-color: rgba(255, 204, 0, 0.35);
-      background: rgba(255, 204, 0, 0.07);
+    .apple-tile:active {
+      transform: scale(0.96) !important;
     }
 
-    .spot-card.ym-card:hover {
+    .apple-tile.ym-tile {
+      background: rgba(255, 204, 0, 0.08);
+      border-color: rgba(255, 204, 0, 0.36);
+    }
+
+    .apple-tile.ym-tile:hover {
+      background: rgba(255, 204, 0, 0.14);
       border-color: var(--ym);
     }
 
-    .plat-left {
+    .tile-l {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 14px;
+      gap: 11px;
+      font-size: 14.5px;
       font-weight: 600;
+      letter-spacing: -0.01em;
     }
 
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
-    .proj-title {
-      font-size: 15px;
+    .proj-t {
+      font-size: 15.5px;
       font-weight: 700;
+      letter-spacing: -0.02em;
       margin-bottom: 2px;
     }
 
-    .proj-sub {
-      font-size: 12px;
+    .proj-d {
+      font-size: 12.5px;
       color: var(--muted);
     }
 
-    .arrow {
+    .chev {
       color: var(--muted);
       font-size: 13px;
-      transition: transform 0.2s, color 0.2s;
+      transition: transform 0.3s var(--spring), color 0.2s;
     }
 
-    .spot-card:hover .arrow {
+    .apple-tile:hover .chev {
       color: #ffffff;
       transform: translate(2px, -2px);
     }
 
-    /* Нижняя полоса */
-    .bottom-strip {
+    /* Нижний футер */
+    .footer-bar {
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 1060px;
-      margin: 0 auto 18px;
-      padding: 0 20px;
+      max-width: 1120px;
+      margin: 0 auto 20px;
+      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 13px;
+      gap: 14px;
+      font-size: 13.5px;
       color: var(--muted);
     }
 
-    .soc-inline {
+    .foot-links {
       display: flex;
-      gap: 18px;
+      align-items: center;
+      gap: 20px;
     }
 
-    .soc-inline a {
-      color: #cbd5e1;
+    .foot-links a {
+      color: #d1d5db;
       text-decoration: none;
       font-weight: 600;
-      transition: color 0.2s;
+      transition: color 0.2s, transform 0.3s var(--spring);
+      display: inline-block;
     }
 
-    .soc-inline a:hover {
+    .foot-links a:hover {
       color: var(--ym);
     }
 
-    .contact-inline {
-      display: flex;
-      align-items: center;
-      gap: 16px;
+    .foot-links a:active {
+      transform: scale(0.95);
     }
 
-    .contact-inline a, .mail-btn {
+    .foot-contacts {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .foot-contacts a, .copy-trigger {
       color: #ffffff;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
+      transition: color 0.2s, transform 0.3s var(--spring);
+      display: inline-block;
     }
 
-    .contact-inline a:hover, .mail-btn:hover {
+    .foot-contacts a:hover, .copy-trigger:hover {
       color: var(--ym);
     }
 
-    @media (max-width: 860px) {
-      body { height: auto; }
-      .stage { grid-template-columns: 1fr; }
-      .hero-banner { min-height: 320px; }
-      .nav-pill { display: none; }
+    .copy-trigger:active {
+      transform: scale(0.95);
     }
 
-    @media (max-width: 460px) {
+    @media (max-width: 880px) {
+      .stage { grid-template-columns: 1fr; }
+      .hero-card { min-height: 340px; }
+      .nav-item { display: none; }
+    }
+
+    @media (max-width: 500px) {
       .grid-2 { grid-template-columns: 1fr; }
-      .bottom-strip { flex-direction: column; align-items: center; text-align: center; }
+      .header-dock { padding: 12px 14px; }
+      .ym-main-btn { padding: 10px 14px; font-size: 13px; }
+      .footer-bar { flex-direction: column; align-items: center; text-align: center; }
     }
   </style>
 </head>
@@ -475,109 +667,141 @@
   <div class="aurora"></div>
   <canvas id="bg-canvas"></canvas>
 
-  <!-- Верхняя плавающая панель -->
-  <header class="topbar anim-1">
-    <div class="nav-bar">
-      <div class="nav-brand">
-        <img class="nav-ava" id="nav-ava" src="firewall.png" alt="n3lame" />
-        <div>
-          <div class="nav-title">
+  <!-- iOS Dynamic Island уведомление -->
+  <div class="island-wrap" id="island">
+    <div class="dynamic-island">
+      <span class="island-check">✓</span>
+      <span id="island-text">Скопировано в буфер</span>
+    </div>
+  </div>
+
+  <!-- Большая верхняя панель -->
+  <header class="topbar r-1">
+    <div class="header-dock">
+      <div class="brand-group">
+        <div class="ava-box">
+          <img class="ava-img" id="nav-ava" src="firewall.png" alt="n3lame" />
+          <span class="online-ring" title="Активен"></span>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-name">
             <span>n3lame</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#38bdf8">
               <path d="M12 2L14.8 4.2L18.4 3.8L19.8 7.1L23 8.9L22.2 12.4L23 15.9L19.8 17.7L18.4 21L14.8 20.6L12 22.8L9.2 20.6L5.6 21L4.2 17.7L1 15.9L1.8 12.4L1 8.9L4.2 7.1L5.6 3.8L9.2 4.2L12 2ZM10.4 15.6L17.2 8.8L15.8 7.4L10.4 12.8L8.2 10.6L6.8 12L10.4 15.6Z"/>
             </svg>
           </div>
-          <div class="nav-sub">artist · sound producer · nolameclub</div>
+          <div class="brand-role">artist · sound producer · nolameclub</div>
         </div>
       </div>
 
-      <div class="nav-links">
-        <a class="nav-pill" id="nav-beats" href="#">lame beats</a>
-        <a class="nav-pill" id="nav-bio" href="#">BIO</a>
-        <a class="nav-pill" id="nav-tg" href="#">Telegram</a>
-        <a class="nav-ym" id="nav-ym" href="#">Слушать в Яндекс Музыке ↗</a>
+      <div class="nav-actions">
+        <a class="nav-item" id="nav-beats" href="#">lame beats</a>
+        <a class="nav-item" id="nav-bio" href="#">BIO</a>
+        <a class="nav-item" id="nav-tg" href="#">Telegram</a>
+        <a class="ym-main-btn magnetic" id="nav-ym" href="#">Слушать в Яндекс Музыке ↗</a>
       </div>
     </div>
   </header>
 
-  <!-- Основной контент на 1 экран -->
+  <!-- Главный экран -->
   <main class="stage">
-    <!-- Левая колонка: 3D-обложка firewall -->
-    <a class="hero-banner anim-2" id="link-presave" href="#">
-      <img class="hero-img" id="hero-img" src="firewall.png" alt="firewall" />
-      <div class="hero-shine" id="hero-shine"></div>
-      <div class="hero-grad">
-        <div class="live-pill"><span class="pulse-dot"></span>Новый сингл · 02.01</div>
-        <div class="hero-title">firewall</div>
-        <div class="hero-desc">Выход 2 января на Яндекс Музыке и всех площадках</div>
-        <div class="hero-btn">Пресейв в Яндекс Музыке ↗</div>
-      </div>
-    </a>
+    <!-- Левая колонка: Обложка firewall с подсветкой и 3D-физикой -->
+    <div class="hero-wrap r-2">
+      <div class="cover-backlight" id="backlight"></div>
+      <a class="hero-card" id="link-presave" href="#">
+        <img class="hero-photo" id="hero-img" src="firewall.png" alt="firewall" />
+        <div class="glare" id="glare"></div>
+        <div class="hero-content">
+          <div class="release-pill"><span class="pulse"></span>Новый сингл · 02.01</div>
+          <div class="track-name">firewall</div>
+          <div class="track-sub">Выход 2 января · Яндекс Музыка</div>
 
-    <!-- Правая колонка: Площадки и проекты -->
-    <div class="right-col">
-      <div class="anim-3">
-        <div class="block-label">Слушать на площадках</div>
+          <div class="progress-wrap">
+            <div class="progress-labels">
+              <span>Анонс</span>
+              <span id="release-status">Релиз 2 января</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="presave-btn magnetic">Пресейв в Яндекс Музыке ↗</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Правая колонка: Площадки и Проекты -->
+    <div class="right-stack">
+      <div class="r-3">
+        <div class="sec-head">
+          <span>Слушать на площадках</span>
+          <span>n3lame</span>
+        </div>
         <div class="grid-2">
-          <a class="spot-card ym-card" id="link-yandex" href="#">
-            <span class="plat-left"><span class="dot" style="background:#ffcc00"></span>Yandex Music</span>
-            <span class="arrow">↗</span>
+          <a class="apple-tile ym-tile" id="link-yandex" href="#">
+            <span class="tile-l"><span class="dot" style="background:#ffcc00"></span>Yandex Music</span>
+            <span class="chev">↗</span>
           </a>
-          <a class="spot-card" id="link-soundcloud" href="#">
-            <span class="plat-left"><span class="dot" style="background:#ff5500"></span>SoundCloud</span>
-            <span class="arrow">↗</span>
+          <a class="apple-tile" id="link-soundcloud" href="#">
+            <span class="tile-l"><span class="dot" style="background:#ff5500"></span>SoundCloud</span>
+            <span class="chev">↗</span>
           </a>
-          <a class="spot-card" id="link-vkmusic" href="#">
-            <span class="plat-left"><span class="dot" style="background:#0077ff"></span>VK Music</span>
-            <span class="arrow">↗</span>
+          <a class="apple-tile" id="link-vkmusic" href="#">
+            <span class="tile-l"><span class="dot" style="background:#0077ff"></span>VK Music</span>
+            <span class="chev">↗</span>
           </a>
-          <a class="spot-card" id="link-spotify" href="#">
-            <span class="plat-left"><span class="dot" style="background:#1ed760"></span>Spotify</span>
-            <span class="arrow">↗</span>
+          <a class="apple-tile" id="link-spotify" href="#">
+            <span class="tile-l"><span class="dot" style="background:#1ed760"></span>Spotify</span>
+            <span class="chev">↗</span>
           </a>
-          <a class="spot-card" id="link-youtube" href="#">
-            <span class="plat-left"><span class="dot" style="background:#ff0033"></span>YouTube Music</span>
-            <span class="arrow">↗</span>
+          <a class="apple-tile" id="link-youtube" href="#">
+            <span class="tile-l"><span class="dot" style="background:#ff0033"></span>YouTube Music</span>
+            <span class="chev">↗</span>
           </a>
-          <a class="spot-card" id="link-genius" href="#">
-            <span class="plat-left"><span class="dot" style="background:#ffff64"></span>Genius</span>
-            <span class="arrow">↗</span>
+          <a class="apple-tile" id="link-genius" href="#">
+            <span class="tile-l"><span class="dot" style="background:#ffff64"></span>Genius</span>
+            <span class="chev">↗</span>
           </a>
         </div>
       </div>
 
-      <div class="anim-4">
-        <div class="block-label">Проекты</div>
+      <div class="r-4">
+        <div class="sec-head">
+          <span>Проекты</span>
+          <span>nolameclub</span>
+        </div>
         <div class="grid-2">
-          <a class="spot-card" id="link-beats" href="#">
+          <a class="apple-tile" id="link-beats" href="#">
             <div>
-              <div class="proj-title">lame beats</div>
-              <div class="proj-sub">Биты · Битпаки</div>
+              <div class="proj-t">lame beats</div>
+              <div class="proj-d">Биты · Битпаки</div>
             </div>
-            <span class="arrow">↗</span>
+            <span class="chev">↗</span>
           </a>
-          <a class="spot-card" id="link-bio" href="#">
+          <a class="apple-tile" id="link-bio" href="#">
             <div>
-              <div class="proj-title">BIO</div>
-              <div class="proj-sub">Навигатор и юзернеймы</div>
+              <div class="proj-t">BIO</div>
+              <div class="proj-d">Навигатор и юзернеймы</div>
             </div>
-            <span class="arrow">↗</span>
+            <span class="chev">↗</span>
           </a>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- Нижний футер -->
-  <footer class="bottom-strip anim-4">
-    <div class="soc-inline">
+  <!-- Футер -->
+  <footer class="footer-bar r-4">
+    <div class="foot-links">
       <a id="link-tg" href="#">Telegram ↗</a>
       <a id="link-vk" href="#">VK Паблик ↗</a>
       <a id="link-tt" href="#">TikTok ↗</a>
     </div>
-    <div class="contact-inline">
+    <div class="foot-contacts">
       <span>DM — <a id="link-dm" href="#">@lamenot</a></span>
-      <span class="mail-btn" id="mail">n3lame@gmail.com</span>
+      <span class="copy-trigger" id="mail">n3lame@gmail.com</span>
+      <span class="copy-trigger" id="share-site">Поделиться</span>
     </div>
   </footer>
 
@@ -631,9 +855,10 @@
       }
     });
 
-    // Подгрузка обложки firewall.png
+    // Подгрузка обложки firewall.png + ambient-подсветка
     const navAva = document.getElementById('nav-ava');
     const heroImg = document.getElementById('hero-img');
+    const backlight = document.getElementById('backlight');
     const fav = document.getElementById('favicon');
     const files = ['firewall.png', 'firewall.jpg', 'cover.png'];
     let idx = 0;
@@ -641,6 +866,7 @@
     function applyCover(src) {
       navAva.src = src;
       heroImg.src = src;
+      backlight.style.backgroundImage = `url('${src}')`;
       fav.href = src;
     }
 
@@ -650,80 +876,116 @@
     };
     applyCover(files[0] + '?v=' + Date.now());
 
-    // 3D-наклон и блик на баннере релиза при движении мышки
+    // Прогресс-бар до 2 января 2027
+    const startTs = new Date('2026-12-20T00:00:00+03:00').getTime();
+    const endTs = new Date('2027-01-02T00:00:00+03:00').getTime();
+    const nowTs = Date.now();
+    const pct = Math.min(100, Math.max(15, Math.round(((nowTs - startTs) / (endTs - startTs)) * 100)));
+    document.getElementById('progress-fill').style.width = pct + '%';
+    if (nowTs >= endTs) {
+      document.getElementById('release-status').textContent = 'Трек вышел';
+    }
+
+    // 3D-наклон и блик на баннере релиза
     const banner = document.getElementById('link-presave');
-    const shine = document.getElementById('hero-shine');
+    const glare = document.getElementById('glare');
 
     banner.addEventListener('mousemove', e => {
       const rect = banner.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      const rx = ((y / rect.height) - 0.5) * -8;
-      const ry = ((x / rect.width) - 0.5) * 8;
-      banner.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-      shine.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
-      shine.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+      const rx = ((y / rect.height) - 0.5) * -7;
+      const ry = ((x / rect.width) - 0.5) * 7;
+      banner.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      glare.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+      glare.style.setProperty('--my', `${(y / rect.height) * 100}%`);
     });
 
     banner.addEventListener('mouseleave', () => {
-      banner.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+      banner.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
     });
 
-    // Spotlight-подсветка внутри всех кнопок
-    document.querySelectorAll('.spot-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+    // Spotlight-подсветка внутри всех плиток
+    document.querySelectorAll('.apple-tile').forEach(tile => {
+      tile.addEventListener('mousemove', e => {
+        const rect = tile.getBoundingClientRect();
+        tile.style.setProperty('--x', `${e.clientX - rect.left}px`);
+        tile.style.setProperty('--y', `${e.clientY - rect.top}px`);
       });
     });
 
-    // Копирование почты
-    const mail = document.getElementById('mail');
-    mail.onclick = () => {
+    // Магнитный эффект для главных кнопок (как на iPadOS)
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.2;
+        btn.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0px, 0px)';
+      });
+    });
+
+    // iOS Dynamic Island уведомления
+    const island = document.getElementById('island');
+    const islandText = document.getElementById('island-text');
+    let islandTimer;
+
+    function showIsland(msg) {
+      islandText.textContent = msg;
+      island.classList.add('show');
+      clearTimeout(islandTimer);
+      islandTimer = setTimeout(() => island.classList.remove('show'), 2200);
+    }
+
+    document.getElementById('mail').onclick = () => {
       navigator.clipboard.writeText('n3lame@gmail.com');
-      mail.textContent = 'Скопировано!';
-      setTimeout(() => mail.textContent = 'n3lame@gmail.com', 1500);
+      showIsland('Почта n3lame@gmail.com скопирована');
     };
 
-    // Мягкие живые световые частицы на фоне
+    document.getElementById('share-site').onclick = () => {
+      navigator.clipboard.writeText(window.location.href);
+      showIsland('Ссылка на сайт скопирована');
+    };
+
+    // Живые микрочастицы на фоне
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
-    let W, H, particles = [];
+    let W, H, pts = [];
 
-    function initParticles() {
+    function resize() {
       W = canvas.width = window.innerWidth;
       H = canvas.height = window.innerHeight;
-      particles = Array.from({ length: W < 600 ? 22 : 45 }, () => ({
+      pts = Array.from({ length: W < 600 ? 20 : 42 }, () => ({
         x: Math.random() * W,
         y: Math.random() * H,
-        r: Math.random() * 1.8 + 0.6,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: -Math.random() * 0.35 - 0.1,
-        a: Math.random() * 0.45 + 0.15
+        r: Math.random() * 1.6 + 0.5,
+        vx: (Math.random() - 0.5) * 0.2,
+        vy: -Math.random() * 0.3 - 0.08,
+        a: Math.random() * 0.4 + 0.1
       }));
     }
 
-    function drawParticles() {
+    function draw() {
       ctx.clearRect(0, 0, W, H);
-      for (const p of particles) {
+      for (const p of pts) {
         p.x += p.vx;
         p.y += p.vy;
         if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
         if (p.x < -10) p.x = W + 10;
         if (p.x > W + 10) p.x = -10;
-
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(255, 255, 255, ${p.a})`;
         ctx.fill();
       }
-      requestAnimationFrame(drawParticles);
+      requestAnimationFrame(draw);
     }
 
-    window.addEventListener('resize', initParticles);
-    initParticles();
-    drawParticles();
+    window.addEventListener('resize', resize);
+    resize();
+    draw();
   </script>
 </body>
 </html>
