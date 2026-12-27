@@ -3,28 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>n3lame — официальный сайт</title>
-  <link id="favicon" rel="icon" type="image/png" href="cover.png?v=6" />
-  <link rel="shortcut icon" type="image/png" href="cover.png?v=6" />
-  <link rel="apple-touch-icon" href="cover.png?v=6" />
-  <meta property="og:title" content="n3lame — официальный сайт" />
-  <meta property="og:description" content="Новый трек firewall (02.01) · Слушать на всех площадках, биты и соцсети артиста n3lame" />
+  <title>n3lame — artist · sound producer</title>
+  <link id="favicon" rel="icon" type="image/png" href="firewall.png?v=1" />
+  <link rel="shortcut icon" type="image/png" href="firewall.png?v=1" />
+  <link rel="apple-touch-icon" href="firewall.png?v=1" />
+  <meta property="og:title" content="n3lame — firewall (02.01)" />
+  <meta property="og:description" content="artist · sound producer · nolameclub — слушать на всех площадках, биты и соцсети" />
   <meta property="og:image" content="https://n3lame.ru" />
   <meta property="og:url" content="https://n3lame.ru" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
+    :root {
+      --bg: #050507;
+      --glass: rgba(16, 17, 23, 0.58);
+      --glass-hover: rgba(26, 28, 38, 0.78);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(56, 189, 248, 0.45);
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background: #070709;
-      color: #f4f4f5;
+      background: var(--bg);
+      color: var(--text);
       font-family: 'Manrope', sans-serif;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 28px 16px;
+      padding: 32px 20px;
       overflow-x: hidden;
       position: relative;
     }
@@ -38,382 +51,715 @@
       pointer-events: none;
     }
 
-    .glow-top {
+    /* Фоновые световые пятна */
+    .ambient-1, .ambient-2 {
       position: fixed;
-      top: -140px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 520px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.14), rgba(120, 119, 198, 0.08) 45%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(110px);
       z-index: 0;
       pointer-events: none;
+      opacity: 0.45;
+    }
+    .ambient-1 {
+      width: 460px; height: 460px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.35), transparent 70%);
+      top: -120px; left: -80px;
+    }
+    .ambient-2 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.28), transparent 70%);
+      bottom: -150px; right: -100px;
     }
 
-    .box {
+    /* Главный широкий контейнер */
+    .shell {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 450px;
-      background: rgba(15, 15, 19, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 24px;
-      padding: 28px 22px 22px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      max-width: 940px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: stretch;
     }
 
-    .head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 22px; }
-    .ava-wrap { position: relative; margin-bottom: 12px; }
+    .panel {
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Левая колонка — Профиль */
+    .profile-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .ava-ring {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      margin: 6px auto 18px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), rgba(255,255,255,0.15));
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.25);
+    }
     .ava {
-      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
-      border: 2px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.18);
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
       display: block;
+      background: #0a0a0d;
     }
-    .name { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
-    .name h1 { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
-    .ver {
-      width: 18px; height: 18px; background: #f4f4f5; color: #09090b; border-radius: 50%;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800;
-    }
-    .bio { font-size: 13px; color: #9ca3af; font-weight: 500; }
 
-    /* Карточка нового релиза firewall */
-    .rel {
-      display: flex; align-items: center; justify-content: space-between;
-      background: linear-gradient(135deg, rgba(28, 32, 42, 0.88), rgba(20, 20, 26, 0.92));
-      border: 1px solid rgba(56, 189, 248, 0.32);
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .title-row h1 {
+      font-family: 'Syne', 'Manrope', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .badge-ver {
+      width: 20px; height: 20px;
+      background: var(--accent);
+      color: #050507;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.6);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 22px;
+    }
+
+    .tags-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 24px;
+    }
+    .tag-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .dm-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
       border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 20px;
+      background: linear-gradient(135deg, #ffffff, #e2e8f0);
+      color: #050507;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: 0.22s ease;
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.12);
+      margin-bottom: 12px;
+    }
+    .dm-btn:hover {
+      background: linear-gradient(135deg, #38bdf8, #7dd3fc);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.32);
+    }
+
+    .mail-box {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .mail-box:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+    .mail-box span { font-weight: 700; color: #e2e8f0; }
+
+    /* Правая колонка — Контент */
+    .content-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Главный баннер релиза firewall */
+    .hero-release {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(22, 28, 42, 0.85), rgba(14, 15, 22, 0.9));
+      border: 1px solid rgba(56, 189, 248, 0.35);
       text-decoration: none;
       color: inherit;
-      transition: 0.22s ease;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      transition: 0.25s ease;
     }
-    .rel:hover {
-      border-color: rgba(56, 189, 248, 0.65);
+    .hero-release::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 50%, rgba(56, 189, 248, 0.18), transparent 60%);
+      pointer-events: none;
+    }
+    .hero-release:hover {
+      border-color: var(--accent);
       transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.14);
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.16);
     }
-    .rel-l { display: flex; align-items: center; gap: 12px; }
-    .rel-img {
-      width: 50px; height: 50px; border-radius: 10px; object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-    .rel-tag {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
-      color: #38bdf8; margin-bottom: 2px;
-    }
-    .pulse {
-      width: 6px; height: 6px; border-radius: 50%; background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8; animation: pulse 1.6s infinite;
-    }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    .rel-name { font-size: 16px; font-weight: 800; color: #fff; line-height: 1.2; }
-    .rel-timer { font-size: 11px; color: #a1a1aa; font-weight: 600; margin-top: 2px; }
-    .rel-btn {
-      font-size: 12px; font-weight: 800; background: #fff; color: #09090b;
-      padding: 8px 13px; border-radius: 999px; white-space: nowrap; transition: 0.18s;
-    }
-    .rel:hover .rel-btn { background: #38bdf8; color: #050507; }
 
-    .lbl { font-size: 12px; font-weight: 700; color: #71717a; margin-bottom: 9px; padding-left: 2px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 18px; }
-    .btn {
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(24, 24, 30, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 12px;
-      padding: 12px 13px;
-      text-decoration: none;
-      color: #f4f4f5;
-      font-size: 13px;
-      font-weight: 600;
-      transition: 0.18s;
+    .rel-left { display: flex; align-items: center; gap: 16px; z-index: 1; }
+    .rel-cover {
+      width: 76px; height: 76px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
     }
-    .btn:hover {
-      background: rgba(34, 34, 42, 0.92);
-      border-color: rgba(255, 255, 255, 0.18);
-      transform: translateY(-1px);
-    }
-    .btn-l { display: flex; align-items: center; gap: 8px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-    .arr { color: #52525b; font-size: 12px; transition: 0.18s; }
-    .btn:hover .arr { color: #e4e4e7; }
-
-    /* Проекты: BIO и lame beats */
-    .hub { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 18px; }
-    .hub-card {
-      display: flex; flex-direction: column; justify-content: center;
-      background: rgba(24, 24, 30, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 13px;
-      padding: 11px 13px;
-      text-decoration: none;
-      transition: 0.18s;
-    }
-    .hub-card:hover {
-      background: rgba(34, 34, 42, 0.95);
-      border-color: rgba(56, 189, 248, 0.45);
-      transform: translateY(-1px);
-    }
-    .hub-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; }
-    .hub-title { font-size: 13px; font-weight: 800; color: #fff; }
-    .hub-sub { font-size: 11px; color: #8e8e98; font-weight: 500; }
-
-    .soc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
-    .soc a {
-      display: flex; align-items: center; justify-content: center;
-      background: rgba(24, 24, 30, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 12px;
-      padding: 11px 8px;
-      text-decoration: none;
-      color: #e4e4e7;
-      font-size: 13px;
-      font-weight: 600;
-      transition: 0.18s;
-    }
-    .soc a:hover { background: rgba(34, 34, 42, 0.95); border-color: rgba(255, 255, 255, 0.18); color: #fff; }
-
-    .foot {
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      padding-top: 15px;
-      display: flex;
-      justify-content: space-between;
+    .rel-status {
+      display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
-      color: #71717a;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
     }
-    .foot a, .mail { color: #e4e4e7; text-decoration: none; font-weight: 700; cursor: pointer; }
-    .foot a:hover, .mail:hover { color: #38bdf8; text-decoration: underline; }
+    .live-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: blink 1.5s infinite;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
 
-    @media (max-width: 390px) {
-      .grid, .soc, .hub { grid-template-columns: 1fr; }
+    .rel-title {
+      font-family: 'Syne', 'Manrope', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 5px;
+    }
+    .rel-cd {
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rel-cta {
+      z-index: 1;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .hero-release:hover .rel-cta {
+      background: var(--accent);
+      color: #050507;
+      border-color: var(--accent);
+    }
+
+    .sec-head {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+
+    /* Стриминги 3x2 */
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .plat-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: #f1f5f9;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+    .plat-card:hover {
+      background: var(--glass-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+    .plat-left { display: flex; align-items: center; gap: 9px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .arrow { color: #64748b; font-size: 12px; transition: 0.2s; }
+    .plat-card:hover .arrow { color: #fff; transform: translate(2px, -2px); }
+
+    /* Проекты и соцсети */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .proj-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+    .proj-card:hover {
+      background: rgba(56, 189, 248, 0.13);
+      border-color: rgba(56, 189, 248, 0.5);
+      transform: translateY(-2px);
+    }
+    .proj-name { font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 2px; }
+    .proj-desc { font-size: 11px; color: #94a3b8; font-weight: 600; }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .soc-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .soc-pill:hover {
+      background: var(--glass-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 12px;
+      right: 16px;
+      z-index: 1;
+      font-size: 11px;
+      color: rgba(148, 163, 184, 0.45);
+      pointer-events: none;
+    }
+
+    @media (max-width: 840px) {
+      .shell { grid-template-columns: 1fr; max-width: 480px; }
+      .platforms-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 440px) {
+      .platforms-grid, .projects-grid, .social-row { grid-template-columns: 1fr; }
+      .hero-release { flex-direction: column; align-items: flex-start; }
+      .rel-cta { width: 100%; text-align: center; }
+      .hint { display: none; }
     }
   </style>
 </head>
 <body>
   <canvas id="bubble-canvas"></canvas>
-  <div class="glow-top"></div>
+  <div class="ambient-1"></div>
+  <div class="ambient-2"></div>
 
-  <div class="box">
-    <div class="head">
-      <div class="ava-wrap">
-        <img src="cover.png" alt="n3lame" class="ava" />
-      </div>
-      <div class="name"><h1>n3lame</h1><span class="ver">✓</span></div>
-      <div class="bio">artist · sound producer · nolameclub</div>
-    </div>
+  <main class="shell">
+    <!-- Левая колонка -->
+    <section class="panel profile-col">
+      <div>
+        <div class="ava-ring">
+          <img src="firewall.png" alt="n3lame" class="ava" />
+        </div>
+        <div class="title-row">
+          <h1>n3lame</h1>
+          <span class="badge-ver">✓</span>
+        </div>
+        <div class="subtitle">artist · sound producer · nolameclub</div>
 
-    <a class="rel" href="https://t.me/n3lame" target="_blank" rel="noopener">
-      <div class="rel-l">
-        <img src="firewall.png" alt="firewall" class="rel-img" />
-        <div>
-          <div class="rel-tag"><span class="pulse"></span>Скоро · 02.01</div>
-          <div class="rel-name">firewall</div>
-          <div class="rel-timer" id="countdown">Загрузка таймера...</div>
+        <div class="tags-cloud">
+          <span class="tag-pill">sound</span>
+          <span class="tag-pill">beats</span>
+          <span class="tag-pill">mixing</span>
+          <span class="tag-pill">nolameclub</span>
         </div>
       </div>
-      <div class="rel-btn" id="rel-btn">Пресейв</div>
-    </a>
 
-    <div class="lbl">Слушать меня на всех площадках:</div>
-    <div class="grid">
-      <a class="btn" href="https://music.yandex.ru/artist/27001615" target="_blank" rel="noopener"><span class="btn-l"><span class="dot" style="background:#ffcc00"></span>Yandex Music</span><span class="arr">↗</span></a>
-      <a class="btn" href="https://soundcloud.com/n3lame" target="_blank" rel="noopener"><span class="btn-l"><span class="dot" style="background:#ff5500"></span>SoundCloud</span><span class="arr">↗</span></a>
-      <a class="btn" href="https://vk.ru/artist/n3lame" target="_blank" rel="noopener"><span class="btn-l"><span class="dot" style="background:#0077ff"></span>VK Music</span><span class="arr">↗</span></a>
-      <a class="btn" href="https://open.spotify.com/artist/3nOzX3m8mmxCSk6kvA9DJM" target="_blank" rel="noopener"><span class="btn-l"><span class="dot" style="background:#1ed760"></span>Spotify</span><span class="arr">↗</span></a>
-      <a class="btn" href="https://www.youtube.com/@n3lame_music" target="_blank" rel="noopener"><span class="btn-l"><span class="dot" style="background:#ff0033"></span>YouTube Music</span><span class="arr">↗</span></a>
-      <a class="btn" href="https://genius.com/artists/N3lame" target="_blank" rel="noopener"><span class="btn-l"><span class="dot" style="background:#ffff64"></span>Genius</span><span class="arr">↗</span></a>
-    </div>
+      <div>
+        <a class="dm-btn" href="https://t.me" target="_blank" rel="noopener">
+          <span>Написать в ЛС · @lamenot</span>
+          <span>↗</span>
+        </a>
+        <div class="mail-box" id="mail">
+          Почта для связи: <span>n3lame@gmail.com</span>
+        </div>
+      </div>
+    </section>
 
-    <div class="lbl">Проекты и продакшн:</div>
-    <div class="hub">
-      <a class="hub-card" href="https://t.me" target="_blank" rel="noopener">
-        <div class="hub-top"><span class="hub-title">lame beats</span><span class="arr">↗</span></div>
-        <div class="hub-sub">Биты · Паки · Сведение</div>
+    <!-- Правая колонка -->
+    <section class="panel content-col">
+      <!-- Главный релиз firewall -->
+      <a class="hero-release" href="https://t.me" target="_blank" rel="noopener">
+        <div class="rel-left">
+          <img src="firewall.png" alt="firewall" class="rel-cover" />
+          <div>
+            <div class="rel-status"><span class="live-dot"></span>Новый релиз · 02.01</div>
+            <div class="rel-title">firewall</div>
+            <div class="rel-cd" id="countdown">Синхронизация таймера...</div>
+          </div>
+        </div>
+        <div class="rel-cta" id="rel-btn">Пресейв ↗</div>
       </a>
-      <a class="hub-card" href="https://t.me" target="_blank" rel="noopener">
-        <div class="hub-top"><span class="hub-title">BIO / Навигатор</span><span class="arr">↗</span></div>
-        <div class="hub-sub">Все каналы и юзернеймы</div>
-      </a>
-    </div>
 
-    <div class="lbl">Соцсети:</div>
-    <div class="soc">
-      <a href="https://t.me/n3lame" target="_blank" rel="noopener">Telegram</a>
-      <a href="https://vk.ru/n3lame" target="_blank" rel="noopener">VK Паблик</a>
-      <a href="https://www.tiktok.com/@n3lame" target="_blank" rel="noopener">TikTok</a>
-    </div>
+      <!-- Площадки -->
+      <div>
+        <div class="sec-head">Слушать на всех площадках</div>
+        <div class="platforms-grid">
+          <a class="plat-card" href="https://yandex.ru" target="_blank" rel="noopener">
+            <span class="plat-left"><span class="dot" style="background:#ffcc00"></span>Yandex Music</span>
+            <span class="arrow">↗</span>
+          </a>
+          <a class="plat-card" href="https://soundcloud.com" target="_blank" rel="noopener">
+            <span class="plat-left"><span class="dot" style="background:#ff5500"></span>SoundCloud</span>
+            <span class="arrow">↗</span>
+          </a>
+          <a class="plat-card" href="https://vk.ru" target="_blank" rel="noopener">
+            <span class="plat-left"><span class="dot" style="background:#0077ff"></span>VK Music</span>
+            <span class="arrow">↗</span>
+          </a>
+          <a class="plat-card" href="https://spotify.com" target="_blank" rel="noopener">
+            <span class="plat-left"><span class="dot" style="background:#1ed760"></span>Spotify</span>
+            <span class="arrow">↗</span>
+          </a>
+          <a class="plat-card" href="https://youtube.com" target="_blank" rel="noopener">
+            <span class="plat-left"><span class="dot" style="background:#ff0033"></span>YouTube Music</span>
+            <span class="arrow">↗</span>
+          </a>
+          <a class="plat-card" href="https://genius.com" target="_blank" rel="noopener">
+            <span class="plat-left"><span class="dot" style="background:#ffff64"></span>Genius</span>
+            <span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
 
-    <div class="foot">
-      <div>DM — <a href="https://t.me" target="_blank" rel="noopener">@lamenot</a></div>
-      <div>Contact: <span class="mail" id="mail">n3lame@gmail.com</span></div>
-    </div>
-  </div>
+      <!-- Проекты: lame beats и BIO -->
+      <div>
+        <div class="sec-head">Проекты и продакшн</div>
+        <div class="projects-grid">
+          <a class="proj-card" href="https://t.me" target="_blank" rel="noopener">
+            <div>
+              <div class="proj-name">lame beats</div>
+              <div class="proj-desc">Биты · Паки · Сведение</div>
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+          <a class="proj-card" href="https://t.me" target="_blank" rel="noopener">
+            <div>
+              <div class="proj-name">BIO / Навигатор</div>
+              <div class="proj-desc">Все каналы и юзернеймы</div>
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Соцсети -->
+      <div>
+        <div class="sec-head">Соцсети</div>
+        <div class="social-row">
+          <a class="soc-pill" href="https://t.me" target="_blank" rel="noopener">Telegram ↗</a>
+          <a class="soc-pill" href="https://vk.ru" target="_blank" rel="noopener">VK Паблик ↗</a>
+          <a class="soc-pill" href="https://tiktok.com" target="_blank" rel="noopener">TikTok ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="hint">клик по фону меняет слово из пузырьков</div>
 
   <script>
     // Копирование почты
-    const m = document.getElementById('mail');
-    m.onclick = () => {
+    const mailBox = document.getElementById('mail');
+    mailBox.onclick = () => {
       navigator.clipboard.writeText('n3lame@gmail.com');
-      m.textContent = 'Скопировано!';
-      setTimeout(() => m.textContent = 'n3lame@gmail.com', 1500);
+      mailBox.innerHTML = '<span>Скопировано в буфер!</span>';
+      setTimeout(() => {
+        mailBox.innerHTML = 'Почта для связи: <span>n3lame@gmail.com</span>';
+      }, 1500);
     };
 
-    // Таймер до 2 января 2027 00:00 МСК
+    // Живой таймер до релиза 2 января 2027 00:00 МСК
     const releaseDate = new Date('2027-01-02T00:00:00+03:00').getTime();
     const cd = document.getElementById('countdown');
     const relBtn = document.getElementById('rel-btn');
 
     function updateTimer() {
-      const now = Date.now();
-      const diff = releaseDate - now;
+      const diff = releaseDate - Date.now();
       if (diff <= 0) {
-        cd.textContent = 'Уже на всех площадках';
-        relBtn.textContent = 'Слушать';
+        cd.textContent = 'Трек уже вышел на всех площадках';
+        relBtn.textContent = 'Слушать ↗';
         return;
       }
       const d = Math.floor(diff / (1000 * 60 * 60 * 24));
       const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const min = Math.floor((diff / (1000 * 60)) % 60);
-      cd.textContent = `До дропа: ${d}д ${h}ч ${min}м`;
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      cd.textContent = `Релиз через: ${d}д ${String(h).padStart(2,'0')}ч ${String(m).padStart(2,'0')}м ${String(s).padStart(2,'0')}с`;
     }
     updateTimer();
-    setInterval(updateTimer, 30000);
+    setInterval(updateTimer, 1000);
 
-    // Интерактивные пузырьки в форме слова "lame" / "n3lame"
+    // 3D-пузырьки по всему экрану + слово из пузырьков
     const canvas = document.getElementById('bubble-canvas');
     const ctx = canvas.getContext('2d');
-    let width, height, particles = [];
-    const mouse = { x: -9999, y: -9999, radius: 95 };
+    let width, height;
+    let wordBubbles = [];
+    let ambientBubbles = [];
+    const mouse = { x: -9999, y: -9999, radius: 115 };
     const words = ['lame', 'n3lame', 'firewall'];
-    let wordIdx = 0;
+    let wordIndex = 0;
 
     window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
     window.addEventListener('touchmove', e => {
       if (e.touches[0]) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }
     }, { passive: true });
     window.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
+
     window.addEventListener('click', e => {
-      if (!e.target.closest('.box')) {
-        wordIdx = (wordIdx + 1) % words.length;
-        buildWordTargets(words[wordIdx]);
+      if (!e.target.closest('.panel')) {
+        wordIndex = (wordIndex + 1) % words.length;
+        buildWordBubbles(words[wordIndex]);
       }
     });
 
-    class Bubble {
-      constructor(x, y) {
+    function drawGlassBubble(x, y, r, alpha, tint) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+
+      const grad = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
+      if (tint === 'cyan') {
+        grad.addColorStop(0, `rgba(186, 230, 253, ${alpha * 1.4})`);
+        grad.addColorStop(0.55, `rgba(56, 189, 248, ${alpha * 0.55})`);
+        grad.addColorStop(1, `rgba(14, 165, 233, ${alpha * 0.15})`);
+      } else {
+        grad.addColorStop(0, `rgba(255, 255, 255, ${alpha * 1.3})`);
+        grad.addColorStop(0.6, `rgba(148, 163, 184, ${alpha * 0.45})`);
+        grad.addColorStop(1, `rgba(99, 102, 241, ${alpha * 0.12})`);
+      }
+
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.lineWidth = 0.7;
+      ctx.strokeStyle = tint === 'cyan'
+        ? `rgba(125, 211, 252, ${alpha * 0.9})`
+        : `rgba(255, 255, 255, ${alpha * 0.55})`;
+      ctx.stroke();
+
+      // Блик на пузырьке
+      ctx.beginPath();
+      ctx.arc(x - r * 0.32, y - r * 0.32, r * 0.24, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha * 1.5})`;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    class WordBubble {
+      constructor(tx, ty) {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.tx = x;
-        this.ty = y;
+        this.tx = tx;
+        this.ty = ty;
         this.vx = 0;
         this.vy = 0;
-        this.size = Math.random() * 2.2 + 1.2;
+        this.r = Math.random() * 2.8 + 2.2;
         this.phase = Math.random() * Math.PI * 2;
-        this.isCyan = Math.random() > 0.65;
+        this.tint = Math.random() > 0.45 ? 'cyan' : 'white';
       }
       update() {
-        this.phase += 0.035;
-        const floatX = Math.cos(this.phase) * 1.4;
-        const floatY = Math.sin(this.phase) * 1.4;
+        this.phase += 0.03;
+        const fx = Math.cos(this.phase) * 2.2;
+        const fy = Math.sin(this.phase) * 2.2;
 
-        const dxMouse = this.x - mouse.x;
-        const dyMouse = this.y - mouse.y;
-        const distMouse = Math.hypot(dxMouse, dyMouse);
+        const dx = this.x - mouse.x;
+        const dy = this.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
 
-        if (distMouse < mouse.radius) {
-          const force = (mouse.radius - distMouse) / mouse.radius;
-          const angle = Math.atan2(dyMouse, dxMouse);
-          this.vx += Math.cos(angle) * force * 4.5;
-          this.vy += Math.sin(angle) * force * 4.5;
+        if (dist < mouse.radius) {
+          const force = (mouse.radius - dist) / mouse.radius;
+          const angle = Math.atan2(dy, dx);
+          this.vx += Math.cos(angle) * force * 6;
+          this.vy += Math.sin(angle) * force * 6;
         }
 
-        const dxTarget = (this.tx + floatX) - this.x;
-        const dyTarget = (this.ty + floatY) - this.y;
-        this.vx += dxTarget * 0.045;
-        this.vy += dyTarget * 0.045;
-
-        this.vx *= 0.84;
-        this.vy *= 0.84;
+        this.vx += ((this.tx + fx) - this.x) * 0.042;
+        this.vy += ((this.ty + fy) - this.y) * 0.042;
+        this.vx *= 0.85;
+        this.vy *= 0.85;
         this.x += this.vx;
         this.y += this.vy;
       }
       draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = this.isCyan ? 'rgba(56, 189, 248, 0.42)' : 'rgba(244, 244, 245, 0.28)';
-        ctx.fill();
+        drawGlassBubble(this.x, this.y, this.r, 0.42, this.tint);
       }
     }
 
-    function buildWordTargets(word) {
+    class FloatingBubble {
+      constructor() {
+        this.reset(true);
+      }
+      reset(initial = false) {
+        this.x = Math.random() * width;
+        this.y = initial ? Math.random() * height : height + 30;
+        this.r = Math.random() * 14 + 4;
+        this.speedY = Math.random() * 0.65 + 0.25;
+        this.wobble = Math.random() * Math.PI * 2;
+        this.tint = Math.random() > 0.5 ? 'cyan' : 'white';
+        this.alpha = Math.random() * 0.18 + 0.08;
+      }
+      update() {
+        this.wobble += 0.018;
+        this.y -= this.speedY;
+        this.x += Math.sin(this.wobble) * 0.45;
+
+        const dx = this.x - mouse.x;
+        const dy = this.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < mouse.radius + this.r) {
+          const angle = Math.atan2(dy, dx);
+          this.x += Math.cos(angle) * 2.5;
+          this.y += Math.sin(angle) * 2.5;
+        }
+
+        if (this.y < -40) this.reset(false);
+      }
+      draw() {
+        drawGlassBubble(this.x, this.y, this.r, this.alpha, this.tint);
+      }
+    }
+
+    function buildWordBubbles(word) {
       const off = document.createElement('canvas');
       const octx = off.getContext('2d');
       off.width = width;
       off.height = height;
 
-      const fontSize = Math.min(width * 0.24, 210);
+      const fontSize = Math.min(width * 0.27, 290);
       octx.fillStyle = '#fff';
-      octx.font = `800 ${fontSize}px Manrope, sans-serif`;
+      octx.font = `800 ${fontSize}px Syne, Manrope, sans-serif`;
       octx.textAlign = 'center';
       octx.textBaseline = 'middle';
-      // Рисуем слово чуть выше/ниже центра, чтобы оно красиво выглядывало из-за карточки
-      octx.fillText(word, width / 2, height * 0.16);
-      octx.fillText(word, width / 2, height * 0.86);
+      octx.fillText(word, width / 2, height * 0.5);
 
-      const imgData = octx.getImageData(0, 0, width, height).data;
-      const step = width < 600 ? 7 : 8;
+      const data = octx.getImageData(0, 0, width, height).data;
+      const step = width < 640 ? 9 : 11;
       const targets = [];
 
       for (let y = 0; y < height; y += step) {
         for (let x = 0; x < width; x += step) {
-          if (imgData[(y * width + x) * 4 + 3] > 128) {
+          if (data[(y * width + x) * 4 + 3] > 128) {
             targets.push({ x, y });
           }
         }
       }
 
-      if (particles.length < targets.length) {
-        for (let i = particles.length; i < targets.length; i++) {
-          particles.push(new Bubble(targets[i].x, targets[i].y));
+      if (wordBubbles.length < targets.length) {
+        for (let i = wordBubbles.length; i < targets.length; i++) {
+          wordBubbles.push(new WordBubble(targets[i].x, targets[i].y));
         }
-      } else if (particles.length > targets.length) {
-        particles.length = targets.length;
+      } else {
+        wordBubbles.length = targets.length;
       }
 
       for (let i = 0; i < targets.length; i++) {
-        particles[i].tx = targets[i].x;
-        particles[i].ty = targets[i].y;
+        wordBubbles[i].tx = targets[i].x;
+        wordBubbles[i].ty = targets[i].y;
       }
     }
 
-    function resize() {
+    function init() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      buildWordTargets(words[wordIdx]);
+      buildWordBubbles(words[wordIndex]);
+      ambientBubbles = Array.from({ length: width < 640 ? 28 : 55 }, () => new FloatingBubble());
     }
 
-    function animate() {
+    function loop() {
       ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < particles.length; i++) {
-        particles[i].update();
-        particles[i].draw();
-      }
-      requestAnimationFrame(animate);
+      for (let b of ambientBubbles) { b.update(); b.draw(); }
+      for (let wb of wordBubbles) { wb.update(); wb.draw(); }
+      requestAnimationFrame(loop);
     }
 
-    window.addEventListener('resize', resize);
-    resize();
-    animate();
+    window.addEventListener('resize', init);
+    init();
+    loop();
   </script>
 </body>
 </html>
